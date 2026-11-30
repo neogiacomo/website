@@ -298,8 +298,10 @@ article blockquote p + p {
 }
 
 article img {
+  display: block;
   max-width: 100%;
   height: auto;
+  margin-inline: auto;
 }
 
 .protocol-figure {

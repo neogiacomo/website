@@ -48,9 +48,7 @@ The analogy I keep returning to is the architect and the construction worker. In
 
 > You can check an [example](https://github.com/gnosisguild/fhe.rs/pull/80) as how I have introduced rules, subagents and skills through OpenCode in the FHE library I mentioned above.
 
-![Torino vista dal Monte dei Cappuccini, 1880](/assets/turin-1880.webp)
-
-_Source: [Mole Antonelliana — Storia](https://moleantonellianatorino.it/storia/storia-mole-antonelliana.html)_
+<img src="/assets/mole-antonelliana-at-night.webp" width="360" height="640" loading="lazy" alt="Turin’s Mole Antonelliana seen from below at night, with a line of red lights running up the dome.">
 
 The value is in the vision, not in laying the bricks. Antonelli did not build the [Mole Antonelliana](https://moleantonellianatorino.it/storia/storia-mole-antonelliana.html) with his own hands. He kept pushing the design higher and more daring, revising, elevating, adding structures nobody had asked for, until a modest synagogue commission became, at 167 meters, the tallest masonry building in the world at that time. The ambition was the contribution. The bricks were the means. Now we have the means commoditized, and what remains scarce (and, what was always scarce) is the effort needed to design something worth building.
 
