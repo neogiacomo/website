@@ -63,8 +63,7 @@ First, when architecture is deployed, a ZKP is created to verify that all crypto
 - **P3 — User Encryption**: Users encrypt their private inputs using the threshold public key. This phase uses a specialisation of the [GRECO](https://blog.theinterfold.com/enclave-cryptography-greco-fhe-zk/) circuit, which proves that each encryption is formed correctly without revealing the plaintext or the encryption randomness.
 - **P4 — Threshold Decryption**: After the homomorphic computation, the ciphernodes in ${A}$ collaborate to decrypt the final output by computing partial decryptions of the result. The circuits verify both the individual decryption shares and the final aggregated result, ensuring correctness without reconstructing the full secret key.
 
-<figure class="protocol-figure" id="protocol-sequence">
-<figcaption>Figure 1. From public key to plaintext</figcaption>
+<figure class="protocol-figure" id="protocol-sequence" aria-label="Protocol sequence">
 
 1. **Public key**<br>Committee and aggregator
 2. **Encrypted inputs**<br>Users
@@ -75,8 +74,7 @@ First, when architecture is deployed, a ZKP is created to verify that all crypto
 
 One thing worth noticing is that the circuits across phases are not isolated — they are linked together through cryptographic commitments. FHE keys and, more generally, polynomials under post-quantum secure parameters for the BFV scheme are large objects, far too costly to publish on-chain. Instead, each circuit commits to its outputs using [SAFE](https://hackmd.io/@7dpNYqjKQGeYC7wMlPxHtQ/ByIbpfX9c), an efficient hashing framework built on top of [Keccak256](https://keccak.team/keccak.html) and [Poseidon2](https://eprint.iacr.org/2023/323). Downstream circuits then take the expected commitment as a public input and the underlying values as private inputs, recompute the commitment inside the circuit, and verify that it matches. This is how, for example, _C1_ (key generation) connects to _C5_ (public key aggregation): _C5_ verifies the commitment produced by _C1_ without the raw polynomials ever appearing on-chain — only the compact commitment needs to be published, since on-chain verification operates solely over the circuit's public inputs. These commitments form a _chain of accountability_: ciphernodes cannot substitute different values between phases, and consistency is guaranteed throughout the entire protocol thanks to cryptographic commitments.
 
-<figure class="protocol-figure" id="circuit-commitments">
-<figcaption>Figure 2. Commitment checks</figcaption>
+<figure class="protocol-figure" id="circuit-commitments" aria-label="Circuit commitments">
 
 | Committed value                 | From | Checked by      |
 | ------------------------------- | ---- | --------------- |
