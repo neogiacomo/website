@@ -50,7 +50,7 @@ const resizeRain = new ResizeObserver(() => {
 })
 
 function setRain(active) {
-  matrixButton.setAttribute("aria-pressed", String(active))
+  matrixButton.textContent = active ? "leave the matrix" : "enter the matrix"
   rain.hidden = !active
   if (active) {
     resizeRain.observe(rain)

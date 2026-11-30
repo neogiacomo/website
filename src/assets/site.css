@@ -145,15 +145,13 @@ button {
 
 .portrait {
   display: block;
-  background: #05110c url("./icon.png") center / contain no-repeat;
-  image-rendering: pixelated;
+  background: url("./giacomo-matrix.png") center / 100% 100% no-repeat;
 }
 
 .portrait img {
   display: block;
   width: 100%;
   height: auto;
-  image-rendering: auto;
 }
 
 .portrait:focus-visible img {
@@ -251,7 +249,7 @@ hgroup p {
   text-underline-offset: 0.2em;
 }
 
-#matrix-toggle[aria-pressed="true"] {
+body:has(#matrix-rain:not([hidden])) #matrix-toggle {
   color: var(--rain-tip);
   text-decoration-style: solid;
 }
