@@ -15,4 +15,4 @@ Edit the homepage in `src/index.liquid`. To add a note, copy a `.md` file in `sr
 
 For `/notes/example/`, the Markdown URL is `/notes/example.md`. The HTML advertises it with `rel="alternate"`.
 
-Code: [MIT](LICENSE). Writing: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The self-hosted [Arimo](https://fontsource.org/fonts/arimo) fallback is licensed under the [SIL Open Font License](src/assets/fonts/Arimo-OFL.txt).
+Code: [MIT](LICENSE). Writing: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

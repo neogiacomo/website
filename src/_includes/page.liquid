@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="/assets/site.css">
     <script type="module" src="/assets/reader.js"></script>
   </head>
-  <body{% if markdownUrl %} class="note-page"{% endif %}>
+  <body>
     {{ content }}
     <footer class="{% if markdownUrl %}note-footer{% else %}columns home-footer{% endif %}">
       <div class="footer-row">
