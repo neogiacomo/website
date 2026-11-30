@@ -69,7 +69,7 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
-:is(a, button):focus-visible {
+:is(a, button, summary):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
@@ -187,14 +187,20 @@ body:has(#matrix-rain:not([hidden])) .portrait::after {
 }
 
 .appearances h3 {
-  margin: 0 0 0.5rem;
+  margin: 0;
   font-size: 1rem;
 }
 
-.appearances ul + h3 {
-  margin-top: 1.5rem;
+.appearances details {
+  margin-top: 1rem;
 }
 
+.appearances summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.appearances ul,
 .appearances li + li {
   margin-top: 0.5rem;
 }

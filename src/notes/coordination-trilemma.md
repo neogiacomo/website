@@ -1,6 +1,6 @@
 ---
 title: Verifiability in the Coordination Trilemma
-description: How can several hospitals publish a case count that anyone can verify while keeping each hospital’s numbers private?
+description: The Interfold combines threshold fully homomorphic encryption with zero-knowledge proofs so anyone can verify distributed key generation, input encryption, and decryption.
 date: 2026-04
 featured: 2
 ---
