@@ -6,7 +6,7 @@ With Bun and Node.js 22.12 or later, run `bun install --frozen-lockfile` and `bu
 
 Vercel serves `_site/` using the headers and redirects in `vercel.json`. Run `bun audit` after dependency updates.
 
-Edit the bio, Experiences, and Appearances in `src/index.liquid`. Notes in `src/notes/` have a title, description, date, and Markdown body. Use `YYYY-MM` for month-only dates or `YYYY-MM-DD` for a specific day. Set `lang` if the note is not in English. Use `$…$` for inline math and `$$…$$` for display blocks; KaTeX renders both to MathML at build time.
+Edit the bio, Now, Experiences, and Appearances in `src/index.liquid`. Notes in `src/notes/` have a title, description, date, and Markdown body. Use `YYYY-MM` for month-only dates or `YYYY-MM-DD` for a specific day. Set `lang` if the note is not in English. Use `$…$` for inline math and `$$…$$` for display blocks; KaTeX renders both to MathML at build time.
 
 All notes appear in the notes archive (`/notes/`) and RSS feed (`/feed.xml`). To feature one on the homepage, set `featured` to its position in the list. For a mirrored article, link to the original publication in the opening note.
 

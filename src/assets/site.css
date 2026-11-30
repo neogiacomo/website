@@ -163,7 +163,10 @@ body:has(#matrix-rain:not([hidden])) .portrait::after {
   margin-top: 2.5rem;
 }
 
-.intro p + p,
+.now-list {
+  padding-inline-start: 1.25em;
+}
+
 .archive-link {
   margin-top: 1em;
 }
