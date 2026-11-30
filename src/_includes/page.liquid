@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% capture pageTitle %}{% if title %}{{ title }} · {% endif %}{{ site.name }}{% endcapture %}
+    <title>{{ pageTitle | escape }}</title>
+    <meta name="author" content="{{ site.name | escape }}">
+    <meta name="description" content="{{ description | escape }}">
+    <link rel="canonical" href="{{ site.url }}{{ page.url | escape }}">
+    <link rel="alternate" type="application/rss+xml" title="Notes by {{ site.name }}" href="/feed.xml">
+    {% if markdownUrl %}<link rel="alternate" type="text/markdown" href="{{ markdownUrl | escape }}">{% endif %}
+    <meta property="og:title" content="{{ pageTitle | escape }}">
+    <meta property="og:description" content="{{ description | escape }}">
+    <meta property="og:url" content="{{ site.url }}{{ page.url | escape }}">
+    <meta property="og:type" content="{% if markdownUrl %}article{% else %}website{% endif %}">
+    <meta property="og:image" content="{{ site.url }}/assets/giacomo.jpg">
+    <link rel="icon" type="image/png" href="/assets/icon.png">
+    <script src="/assets/theme.js"></script>
+    <link rel="stylesheet" href="/assets/site.css">
+    <script type="module" src="/assets/reader.js"></script>
+  </head>
+  <body>
+    {{ content }}
+    <footer class="{% if page.url == '/' %}columns home-footer{% else %}note-footer{% endif %}">
+      <div class="footer-row">
+        {% if page.url != '/' %}
+          <nav aria-label="Site links">
+            <a href="/" rel="author">{{ site.name }}</a> · <a href="/feed.xml" type="application/rss+xml">RSS</a>
+          </nav>
+        {% else %}
+          <nav class="links" aria-label="Contact links">
+            <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+            <span class="social-links">
+              <a rel="me" href="https://x.com/{{ site.handle }}">X</a>
+              <a rel="me" href="https://github.com/{{ site.handle }}">GitHub</a>
+              <a rel="me" href="{{ site.linkedinUrl }}">LinkedIn</a>
+            </span>
+          </nav>
+        {% endif %}
+        <div class="reader-controls" role="group" aria-label="Reader controls">
+          <button type="button" id="theme-toggle" aria-label="Dark theme" hidden>
+            <span class="swatch" aria-hidden="true"></span>
+          </button>
+          <button type="button" id="matrix-toggle" aria-label="enter the matrix" aria-controls="matrix-rain" title="enter the matrix" hidden>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M4 2v3m0 2v3m6-5v4m0 2v3m6-13v3m0 2v3"/>
+              <path d="M4 12v2m6 2v2m6-7v2" stroke-width="2.8"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </footer>
+    <canvas id="matrix-rain" width="0" height="0" aria-hidden="true" hidden></canvas>
+  </body>
+</html>

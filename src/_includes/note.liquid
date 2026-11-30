@@ -1,0 +1,23 @@
+---
+layout: page.liquid
+---
+<nav class="note-nav" aria-label="Note links">
+  <a href="/" rel="author">Home</a> · <a href="/notes/">Notes</a>
+</nav>
+<main>
+  <article lang="{{ lang | default: 'en' | escape }}">
+    <header>
+      <h1>{{ title | escape }}</h1>
+      <p class="dateline" lang="en">
+        {% assign month = page.date | date: '%Y-%m' %}
+        {% if date == month %}
+          <time datetime="{{ month }}">{{ page.date | date: '%B %Y' }}</time>
+        {% else %}
+          <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%-d %B %Y' }}</time>
+        {% endif %}
+        · {{ content | strip_html | readingMinutes }} min read
+      </p>
+    </header>
+    {{ content }}
+  </article>
+</main>

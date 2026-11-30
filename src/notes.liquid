@@ -1,0 +1,17 @@
+---
+layout: page.liquid
+permalink: /notes/
+title: Notes
+description: Essays and lecture notes on cryptography and software engineering by Giacomo Corrias.
+---
+<main>
+  <h1>{{ title | escape }}</h1>
+  <ul class="entries archive" role="list">
+    {% for piece in collections.notes reversed %}
+      <li>
+        <a href="{{ piece.url | escape }}" lang="{{ piece.data.lang | default: 'en' | escape }}">{{ piece.data.title | escape }}</a>
+        <time class="entry-meta" datetime="{{ piece.date | date: '%Y-%m' }}">{{ piece.date | date: '%B %Y' }}</time>
+      </li>
+    {% endfor %}
+  </ul>
+</main>

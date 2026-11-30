@@ -1,34 +1,15 @@
-My personal space on the web - you can find everything related to my professional sphere in here.
+# neogiacomo.net
 
-## Stack
+Giacomo Corrias’s personal site. Eleventy turns Markdown notes and HTML templates into static files.
 
-- **[Next.js](https://nextjs.org)** (App Router) — file-based routing, RSC, static generation
-- **[React](https://react.dev/)** - js library for the frontend
-- **[Tailwind CSS v4](https://tailwindcss.com)** — utility-first styling with CSS-native config
-- **[MDX](https://mdxjs.com)** via `next-mdx-remote` — content authored in Markdown with math support (KaTeX)
-- **[Bun](https://bun.sh)** — package manager and runtime
-- **[Shadcn](https://ui.shadcn.com)** - components
-- **[Vercel](https://vercel.com)** - deployment
+With Bun and Node.js 22.12 or later, run `bun install --frozen-lockfile` and `bun run dev` to serve the site at <http://localhost:3000>. `bun run build` writes `_site/`; `bun run start` previews that build.
 
-## Privacy
+Vercel serves `_site/` using the headers and redirects in `vercel.json`. Run `bun audit` after dependency updates.
 
-- I do not retain any data, analytics, tracking, databases, CMS - nothing.
-- The share buttons open external websites when you click them. These are user-initiated actions and I do not track when or if you share content!
-- All content lives in `contents/` as `.mdx` files (posts under `contents/writings/writing/` and `contents/writings/logbook/`).
-- Fonts are self-hosted in `public/fonts/` with local `@font-face` definitions - no requests are made to external font services.
-- A set of HTTP security headers locks down the surface area for most attacks. Notably, the Permissions‑Policy disables client‑side APIs that could expose user data (geolocation, microphone, camera, interest‑cohort, browsing‑topics). Additional hardening includes CSP, X‑Frame‑Options, Referrer‑Policy, and related headers. For technical readers, you can inspect the local [next.config](./next.config.ts) file.
+Edit the bio, Now, Experiences, and Appearances in `src/index.liquid`. Notes in `src/notes/` have a title, description, date, and Markdown body. Use `YYYY-MM` for month-only dates or `YYYY-MM-DD` for a specific day. Set `lang` if the note is not in English. Use `$…$` for inline math and `$$…$$` for display blocks; KaTeX renders both to MathML at build time.
 
-## Dev
+All notes appear in the notes archive (`/notes/`) and RSS feed (`/feed.xml`). To feature one on the homepage, set `featured` to its position in the list. For a mirrored article, link to the original publication in the opening note.
 
-```bash
-bun install
-bun run build
-bun dev
-bun lint --fix
-bun format --fix
-```
+For `/notes/example/`, the Markdown URL is `/notes/example.md`. The HTML advertises it with `rel="alternate"`.
 
-## License
-
-- The website’s source code is released under the [MIT License](./LICENSE.md).
-- All website’s writings / logbooks are released under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Code: [MIT](LICENSE). Site text: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
