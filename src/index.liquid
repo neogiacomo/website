@@ -1,6 +1,6 @@
 ---
 layout: page.liquid
-description: Giacomo Corrias (neogiacomo), software engineer.
+description: Giacomo Corrias is a software architect in South Sardinia and a senior software engineer at The Interfold.
 ---
 <header class="columns profile">
   <figure>
@@ -13,27 +13,69 @@ description: Giacomo Corrias (neogiacomo), software engineer.
     <h1>{{ site.name }}</h1>
     <p>Software engineer</p>
   </hgroup>
-  <p class="intro" lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+  <div class="intro">
+    <p>
+      I’m a software architect based in South Sardinia and a senior software engineer at <a href="https://theinterfold.com/">The Interfold</a>.
+      We build infrastructure that lets people compute a shared result while keeping their individual inputs private.
+      Before that, I worked with the Ethereum Foundation’s <a href="https://pse.dev/">PSE team</a> on privacy tools including <a href="https://github.com/semaphore-protocol/semaphore">Semaphore</a> and <a href="https://github.com/privacy-ethereum/p0tion">p0tion</a>.
+    </p>
+    <p>Lately I’ve been building software with AI and trying to leave behind the kind of code I’d be happy to inherit (even if the next maintainer is an agent).</p>
+  </div>
 </header>
 
 <main class="index">
-  <section class="columns" aria-labelledby="notes">
-    <h2 id="notes">Notes</h2>
-    <ul class="notes" role="list">
-      {% for note in collections.notes reversed %}
-        <li lang="{{ note.data.lang | default: 'en' | escape }}">
-          <a href="{{ note.url | escape }}">{{ note.data.title | escape }}</a>
-          <span class="read-time" lang="en">{{ note.content | strip_html | readingMinutes }} min read</span>
-          <p>{{ note.data.description | escape }}</p>
-        </li>
-      {% else %}
-        <li>No notes yet.</li>
-      {% endfor %}
+  <section class="columns" aria-labelledby="writing">
+    <h2 id="writing">Writing</h2>
+    <div>
+      {% assign featured = collections.writing | where: "data.featured" | sort: "data.featured" %}
+      <ul class="entries" role="list">
+        {% for piece in featured %}
+          <li lang="{{ piece.data.lang | default: 'en' | escape }}">
+            <a href="{{ piece.data.externalUrl | default: piece.url | escape }}">{{ piece.data.title | escape }}</a>
+            <span class="entry-meta" lang="en">
+              {% if piece.data.externalUrl %}
+                {{ piece.data.publication | escape }}
+              {% else %}
+                {{ piece.content | strip_html | readingMinutes }} min read
+              {% endif %}
+            </span>
+            <p>{{ piece.data.description | escape }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+      <p class="archive-link"><a href="/notes/">All writing</a></p>
+    </div>
+  </section>
+
+  <section class="columns" aria-labelledby="cv">
+    <h2 id="cv">CV</h2>
+    <ul class="entries" role="list">
+      <li>
+        2025–present · <a href="https://www.gnosisguild.org/">Gnosis Guild</a>
+        <p>I work on threshold encryption in Rust and zero-knowledge circuits in Noir for The Interfold.</p>
+      </li>
+      <li>
+        2022–2025 · Ethereum Foundation, PSE
+        <p>I led <a href="https://github.com/privacy-ethereum/p0tion">p0tion</a> and helped coordinate the <a href="https://github.com/semaphore-protocol/semaphore">Semaphore</a> v4 trusted setup, with more than 350 contributors.</p>
+      </li>
+      <li>
+        2020–2021 · <a href="https://linksfoundation.com/">LINKS Foundation</a>
+        <p>I researched decentralized data marketplaces.</p>
+      </li>
     </ul>
   </section>
 
-  <section class="columns" aria-labelledby="work">
-    <h2 id="work">Work</h2>
-    <p lang="la">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+  <section class="columns" aria-labelledby="appearances">
+    <h2 id="appearances">Appearances</h2>
+    <ul class="entries" role="list">
+      <li>
+        <a href="https://convegni.unica.it/dlt2026/scientific-school/">Zero-knowledge circuits</a>
+        <p>DLT 2026, Pula · <a href="/notes/zk-lecture-notes/">Lecture notes</a></p>
+      </li>
+      <li>
+        <a href="https://www.youtube.com/watch?v=Tq7CVqDE_P4">Combining ZK, MPC and FHE</a>
+        <p>Devcon SEA 2024, Bangkok</p>
+      </li>
+    </ul>
   </section>
 </main>

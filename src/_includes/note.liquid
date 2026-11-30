@@ -1,16 +1,17 @@
 ---
 layout: page.liquid
 ---
-<header class="note-header">
-  <a href="/" rel="author"><img src="/assets/icon.png" width="32" height="32" alt="">{{ site.name }}</a>
-</header>
-
 <main class="reading">
   <article lang="{{ lang | default: 'en' | escape }}">
     <header>
       <h1>{{ title | escape }}</h1>
       <p class="dateline" lang="en">
-        <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%-d %B %Y' }}</time>
+        {% assign month = page.date | date: '%Y-%m' %}
+        {% if date == month %}
+          <time datetime="{{ month }}">{{ page.date | date: '%B %Y' }}</time>
+        {% else %}
+          <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%-d %B %Y' }}</time>
+        {% endif %}
         · {{ content | strip_html | readingMinutes }} min read
       </p>
     </header>

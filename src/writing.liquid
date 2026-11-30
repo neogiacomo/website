@@ -1,0 +1,20 @@
+---
+layout: page.liquid
+permalink: /notes/
+title: Writing archive
+description: Essays, lecture notes, and monthly logbooks by Giacomo Corrias.
+---
+<main class="reading">
+  <h1>{{ title | escape }}</h1>
+  <ul class="entries archive" role="list">
+    {% for piece in collections.writing reversed %}
+      <li>
+        <a href="{{ piece.data.externalUrl | default: piece.url | escape }}" lang="{{ piece.data.lang | default: 'en' | escape }}">{{ piece.data.title | escape }}</a>
+        <span class="entry-meta">
+          <time datetime="{{ piece.date | date: '%Y-%m' }}">{{ piece.date | date: '%B %Y' }}</time>
+          {% if piece.data.publication %} · {{ piece.data.publication | escape }}{% endif %}
+        </span>
+      </li>
+    {% endfor %}
+  </ul>
+</main>

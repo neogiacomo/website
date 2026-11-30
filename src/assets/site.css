@@ -157,8 +157,9 @@ figcaption {
   color: var(--muted);
 }
 
-.read-time {
-  white-space: nowrap;
+.entry-meta {
+  display: inline-block;
+  margin-inline-start: 0.4rem;
   color: var(--muted);
   font-size: 0.875rem;
 }
@@ -182,20 +183,25 @@ hgroup p {
   margin-top: 2.5rem;
 }
 
-.notes {
+.intro p + p,
+.archive-link {
+  margin-top: 1em;
+}
+
+.entries {
   padding: 0;
   list-style: none;
 }
 
-.notes li + li {
+.entries li + li {
   margin-top: 1.125rem;
 }
 
-.notes a {
-  margin-inline-end: 0.4rem;
+.archive {
+  margin-top: 1.625rem;
 }
 
-.notes p {
+.entries p {
   margin-top: 0.2rem;
   color: var(--muted);
 }
@@ -283,6 +289,22 @@ article h2 {
   margin-top: 2.625rem;
   font-size: 1rem;
   font-weight: 700;
+}
+
+article h3 {
+  margin-bottom: 0;
+  font-size: 1rem;
+  font-style: italic;
+}
+
+article blockquote {
+  margin-inline: 0;
+  padding-inline-start: 1rem;
+  border-inline-start: 1px solid var(--line);
+}
+
+article blockquote p + p {
+  margin-top: 1em;
 }
 
 article img {

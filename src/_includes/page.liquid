@@ -8,7 +8,7 @@
     <meta name="author" content="{{ site.name | escape }}">
     <meta name="description" content="{{ description | escape }}">
     <link rel="canonical" href="{{ site.url }}{{ page.url | escape }}">
-    <link rel="alternate" type="application/rss+xml" title="Notes by {{ site.name }}" href="/feed.xml">
+    <link rel="alternate" type="application/rss+xml" title="Writing by {{ site.name }}" href="/feed.xml">
     {% if markdownUrl %}<link rel="alternate" type="text/markdown" href="{{ markdownUrl | escape }}">{% endif %}
     <meta property="og:title" content="{{ pageTitle | escape }}">
     <meta property="og:description" content="{{ description | escape }}">
@@ -27,10 +27,15 @@
     <script type="module" src="/assets/reader.js"></script>
   </head>
   <body>
+    {% unless page.url == '/' %}
+      <header class="note-header">
+        <a href="/" rel="author"><img src="/assets/icon.png" width="32" height="32" alt="">{{ site.name }}</a>
+      </header>
+    {% endunless %}
     {{ content }}
-    <footer class="{% if markdownUrl %}note-footer{% else %}columns home-footer{% endif %}">
+    <footer class="{% if page.url == '/' %}columns home-footer{% else %}note-footer{% endif %}">
       <div class="footer-row">
-        {% if markdownUrl %}
+        {% if page.url != '/' %}
           <nav aria-label="Site links">
             <a href="/">{{ site.name }}</a> · <a href="/feed.xml" type="application/rss+xml">RSS</a>
           </nav>
