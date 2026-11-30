@@ -263,6 +263,7 @@ body:has(#matrix-rain:not([hidden]))::before {
   opacity: 0.84;
 }
 
+.note-nav,
 article header {
   margin-bottom: 1.625rem;
 }
@@ -371,6 +372,7 @@ article pre {
     height: 2.75rem;
   }
 
+  .note-nav a,
   footer nav a {
     display: inline-flex;
     align-items: center;
@@ -412,6 +414,7 @@ article pre {
     margin-top: 1.5rem;
   }
 
+  .note-nav,
   article header {
     margin-bottom: 1.25rem;
   }

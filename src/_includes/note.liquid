@@ -1,6 +1,9 @@
 ---
 layout: page.liquid
 ---
+<nav class="note-nav" aria-label="Note links">
+  <a href="/" rel="author">{{ site.name | escape }}</a> · <a href="/notes/">More notes</a>
+</nav>
 <main>
   <article lang="{{ lang | default: 'en' | escape }}">
     <header>
