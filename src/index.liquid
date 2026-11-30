@@ -25,13 +25,9 @@ description: Giacomo Corrias is a software architect in South Sardinia and a sen
       <ul class="entries" role="list">
         {% for piece in featured %}
           <li lang="{{ piece.data.lang | default: 'en' | escape }}">
-            <a href="{{ piece.data.externalUrl | default: piece.url | escape }}">{{ piece.data.title | escape }}</a>
+            <a href="{{ piece.url | escape }}">{{ piece.data.title | escape }}</a>
             <span class="entry-meta" lang="en">
-              {% if piece.data.externalUrl %}
-                {{ piece.data.publication | escape }}
-              {% else %}
-                {{ piece.content | strip_html | readingMinutes }} min read
-              {% endif %}
+              {{ piece.content | strip_html | readingMinutes }} min read
             </span>
             <p>{{ piece.data.description | escape }}</p>
           </li>

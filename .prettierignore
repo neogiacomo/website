@@ -1,25 +1,2 @@
-# Dependencies
-node_modules
-_site
-.next
-out
-build
-dist
-
-# Lock files
+_site/
 bun.lock
-package-lock.json
-yarn.lock
-pnpm-lock.yaml
-
-# Generated files
-next-env.d.ts
-*.tsbuildinfo
-
-# Logs
-*.log
-
-# Environment files
-.env
-.env.local
-.env*.local

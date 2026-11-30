@@ -2,7 +2,6 @@ import katex from "@traptitech/markdown-it-katex"
 
 export default function (eleventy) {
   eleventy.addPassthroughCopy("src/assets")
-  eleventy.addCollection("notes", collection => collection.getFilteredByGlob("src/notes/**/*.md"))
   eleventy.addFilter("readingMinutes", text => {
     const words = text.match(/\S+/gu) ?? []
     return Math.max(1, Math.ceil(words.length / 200))

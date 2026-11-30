@@ -9,11 +9,8 @@ description: Essays and lecture notes on cryptography and software engineering b
   <ul class="entries archive" role="list">
     {% for piece in collections.writing reversed %}
       <li>
-        <a href="{{ piece.data.externalUrl | default: piece.url | escape }}" lang="{{ piece.data.lang | default: 'en' | escape }}">{{ piece.data.title | escape }}</a>
-        <span class="entry-meta">
-          <time datetime="{{ piece.date | date: '%Y-%m' }}">{{ piece.date | date: '%B %Y' }}</time>
-          {% if piece.data.publication %} · {{ piece.data.publication | escape }}{% endif %}
-        </span>
+        <a href="{{ piece.url | escape }}" lang="{{ piece.data.lang | default: 'en' | escape }}">{{ piece.data.title | escape }}</a>
+        <time class="entry-meta" datetime="{{ piece.date | date: '%Y-%m' }}">{{ piece.date | date: '%B %Y' }}</time>
       </li>
     {% endfor %}
   </ul>
