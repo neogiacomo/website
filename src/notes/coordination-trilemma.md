@@ -63,132 +63,32 @@ First, when architecture is deployed, a ZKP is created to verify that all crypto
 - **P3 — User Encryption**: Users encrypt their private inputs using the threshold public key. This phase uses a specialisation of the [GRECO](https://blog.theinterfold.com/enclave-cryptography-greco-fhe-zk/) circuit, which proves that each encryption is formed correctly without revealing the plaintext or the encryption randomness.
 - **P4 — Threshold Decryption**: After the homomorphic computation, the ciphernodes in ${A}$ collaborate to decrypt the final output by computing partial decryptions of the result. The circuits verify both the individual decryption shares and the final aggregated result, ensuring correctness without reconstructing the full secret key.
 
-The following diagram illustrates the sequence and connections among the ciphernodes cryptographic operations and zero-knowledge circuits.
-
 <figure class="protocol-figure" id="protocol-sequence">
-  <figcaption><strong>Figure 1. Protocol messages</strong> Read down for time. Follow each arrow from the sender’s dot to the recipient.</figcaption>
-  <a href="/assets/coordination-trilemma/phases.svg"><img src="/assets/coordination-trilemma/phases.svg" width="480" height="1016" loading="lazy" alt="Five lifelines show the committee generating keys, the aggregator posting the threshold key, users submitting inputs, the compute provider returning ciphertext, and the committee and aggregator decrypting the result."></a>
+<figcaption>Figure 1. From public key to plaintext</figcaption>
+
+1. **Public key**<br>Committee and aggregator
+2. **Encrypted inputs**<br>Users
+3. **Encrypted output**<br>Compute provider
+4. **Plaintext result**<br>Committee and aggregator
+
 </figure>
 
-<details>
-<summary>Original sequence diagram and Mermaid source</summary>
-
-[Original Interfold sequence diagram (PNG)](/assets/coordination-trilemma/phases.png)
-
-```mermaid
-sequenceDiagram
-    participant CMT as Committee
-    participant AGG as Aggregator
-    participant USR as Users
-    participant CP as Compute Provider
-    participant BC as Blockchain
-
-    %% Phase 1
-    Note over CMT,AGG: P1 — Distributed Key Generation
-    loop Each Authorised node (A_i)
-        CMT->>CMT: Generate individual sk/pk + proof
-        CMT->>CMT: Generate sk contribution, pk share, smudging noise contribution + proof
-        CMT->>CMT: Split contributions into secret shares + proofs
-        CMT->>CMT: Encrypt & exchange shares + proofs
-        CMT->>CMT: Verify proofs & update A
-        CMT->>CMT: Decrypt shares + proofs
-        CMT->>CMT: Verify proofs & update A
-    end
-
-    %% Phase 2
-    Note over CMT,AGG: P2 — Public Key Aggregation
-    CMT-->>AGG: pk shares + proofs
-    Note over AGG: Verify & aggregate
-    AGG-->>BC: Threshold public key + proof
-
-    %% Phase 3
-    Note over USR,BC: P3 — User Encryption
-    Note over USR: Encrypt private inputs under threshold pk
-    USR-->>BC: Encrypted inputs + proofs
-
-    %% FHE Computation
-    BC-->>CP: Encrypted inputs
-    Note over CP: Execute FHE program
-    CP-->>BC: Encrypted output + proof (correct execution)
-
-    %% Phase 4
-    Note over CMT,AGG: P4 — Threshold Decryption
-    BC-->>CMT: Encrypted output
-    loop Each Authorised node (A_i)
-        CMT->>CMT: Compute partial decryption + proof
-        CMT-->>AGG: partial decryption + proof
-    end
-    Note over AGG: Verify & aggregate
-    AGG-->>BC: Final plaintext + proof
-```
-
-</details>
-
-One thing worth noticing is that the circuits across phases are not isolated — they are linked together through cryptographic commitments. FHE keys and, more generally, polynomials under post-quantum secure parameters for the BFV scheme are large objects, far too costly to publish on-chain. Instead, each circuit commits to its outputs using [SAFE](https://hackmd.io/@7dpNYqjKQGeYC7wMlPxHtQ/ByIbpfX9c), an efficient hashing framework built on top of [Keccak256](https://keccak.team/keccak.html) and [Poseidon2](https://eprint.iacr.org/2023/323). Downstream circuits then take the expected commitment as a public input and the underlying values as private inputs, recompute the commitment inside the circuit, and verify that it matches. This is how, for example, _C1_ (key generation) connects to _C5_ (public key aggregation): _C5_ verifies the commitment produced by _C1_ without the raw polynomials ever appearing on-chain — only the compact commitment needs to be published, since on-chain verification operates solely over the circuit's public inputs. The following diagram represents the _chain of accountability_: ciphernodes cannot substitute different values between phases, and consistency is guaranteed throughout the entire protocol thanks to cryptographic commitments.
+One thing worth noticing is that the circuits across phases are not isolated — they are linked together through cryptographic commitments. FHE keys and, more generally, polynomials under post-quantum secure parameters for the BFV scheme are large objects, far too costly to publish on-chain. Instead, each circuit commits to its outputs using [SAFE](https://hackmd.io/@7dpNYqjKQGeYC7wMlPxHtQ/ByIbpfX9c), an efficient hashing framework built on top of [Keccak256](https://keccak.team/keccak.html) and [Poseidon2](https://eprint.iacr.org/2023/323). Downstream circuits then take the expected commitment as a public input and the underlying values as private inputs, recompute the commitment inside the circuit, and verify that it matches. This is how, for example, _C1_ (key generation) connects to _C5_ (public key aggregation): _C5_ verifies the commitment produced by _C1_ without the raw polynomials ever appearing on-chain — only the compact commitment needs to be published, since on-chain verification operates solely over the circuit's public inputs. These commitments form a _chain of accountability_: ciphernodes cannot substitute different values between phases, and consistency is guaranteed throughout the entire protocol thanks to cryptographic commitments.
 
 <figure class="protocol-figure" id="circuit-commitments">
-  <figcaption><strong>Figure 2. Circuit dependencies</strong> Solid arrows trace the commitments each circuit checks. Dashed arrows carry ciphertext or plaintext.</figcaption>
-  <a href="/assets/coordination-trilemma/commitments.svg"><img src="/assets/coordination-trilemma/commitments.svg" width="480" height="1024" loading="lazy" alt="The key and noise contributions branch into share encryption and decryption. The public key branch feeds user encryption; the branches meet at C6 before C7 combines the decryption shares."></a>
+<figcaption>Figure 2. Commitment checks</figcaption>
+
+| Committed value                 | From | Checked by      |
+| ------------------------------- | ---- | --------------- |
+| Recipient’s public key          | C0   | C3              |
+| Key and noise contributions     | C1   | C2              |
+| Public key share                | C1   | C5              |
+| Key and noise shares            | C2   | C3 and C4       |
+| Aggregated key and noise shares | C4   | C6              |
+| Threshold public key            | C5   | User encryption |
+| Partial decryption              | C6   | C7              |
+
 </figure>
-
-<details>
-<summary>Original commitment diagram and Mermaid source</summary>
-
-[Original Interfold commitment diagram (PNG)](/assets/coordination-trilemma/commitments.png)
-
-```mermaid
-%%{init: {'flowchart': {'nodeSpacing': 60, 'rankSpacing': 60}}}%%
-flowchart LR
-    subgraph P1["P1 — DKG"]
-        C0["C0<br>pk"]
-        C1["C1<br>pk-generation"]
-        C2a["C2a<br>share-computation-sk"]
-        C2b["C2b<br>share-computation-e-sm"]
-        C3a["C3a<br>share-encryption-sk"]
-        C3b["C3b<br>share-encryption-e-sm"]
-        C4a["C4a<br>share-decryption-sk"]
-        C4b["C4b<br>share-decryption-e-sm"]
-
-        C0 -->|"commit(pk_individual)"| C3a
-        C0 -->|"commit(pk_individual)"| C3b
-        C1 -->|"commit(sk_contribution)"| C2a
-        C1 -->|"commit(e_sm_contribution)"| C2b
-        C2a -->|"commit(sk_share)"| C3a
-        C2b -->|"commit(e_sm_share)"| C3b
-        C2a -->|"commit(sk_shares)"| C4a
-        C2b -->|"commit(e_sm_shares)"| C4b
-    end
-
-    subgraph P2["P2 — Aggregation"]
-        C5["C5<br>pk-aggregation"]
-    end
-
-    subgraph P3["P3 — Encryption"]
-        UDE["user-data-encryption<br>"]
-    end
-
-    FHE["FHE<br>Computation"]
-
-    subgraph P4["P4 — Decryption"]
-        C6["C6<br>share-decryption"]
-        C7["C7<br>decrypted-shares-agg"]
-        C6 -->|"commit(d)"| C7
-    end
-
-    RESULT["Final Result"]
-
-    %% Cross-phase connections
-    C1 -->|"commit(pk_share)"| P2
-    P2 -->|"commit(pk_threshold)"| P3
-    P3 -->|"(ct0, ct1)"| FHE
-    FHE -->|"encrypted output"| P4
-    C4a -->|"commit(agg_sk)"| P4
-    C4b -->|"commit(agg_e_sm)"| P4
-    P4 -->|"plaintext"| RESULT
-
-```
-
-</details>
 
 ### P1 **— Distributed Key Generation**
 

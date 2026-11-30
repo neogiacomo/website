@@ -310,28 +310,65 @@ article img {
 }
 
 .protocol-figure {
-  max-width: 26rem;
-  margin: 1.75em auto;
+  container-type: inline-size;
+  margin: 1.75em 0;
 }
 
 .protocol-figure figcaption {
-  margin-bottom: 0.875rem;
+  margin-bottom: 0.65em;
+  font-style: italic;
+}
+
+.protocol-figure ol {
+  display: grid;
+  gap: 0.5em 2.25em;
+  margin: 0;
+  padding-inline-start: 1.5em;
+}
+
+.protocol-figure li::marker {
   color: var(--muted);
-  line-height: 1.4;
 }
 
-.protocol-figure figcaption strong {
-  display: block;
-  color: var(--ink);
+@container (min-width: 38em) {
+  .protocol-figure ol {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
-.protocol-figure > a,
-.protocol-figure img {
-  display: block;
-}
-
-.protocol-figure img {
+.protocol-figure table {
   width: 100%;
+  border-collapse: collapse;
+}
+
+.protocol-figure :is(th, td) {
+  padding: 0.2em 0.75em 0.2em 0;
+  text-align: start;
+  vertical-align: top;
+}
+
+.protocol-figure thead {
+  border-bottom: 1px solid var(--line);
+}
+
+@container (max-width: 16em) {
+  .protocol-figure :is(table, thead, tbody, tr),
+  .protocol-figure :is(th, td):first-child {
+    display: block;
+  }
+
+  .protocol-figure tr {
+    padding-block: 0.35em;
+  }
+
+  .protocol-figure :is(th, td) {
+    display: inline;
+    padding: 0;
+  }
+
+  .protocol-figure :is(th, td):last-child::before {
+    content: " → " / "";
+  }
 }
 
 article math {
