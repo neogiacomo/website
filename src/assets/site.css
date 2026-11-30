@@ -163,7 +163,8 @@ body:has(#matrix-rain:not([hidden])) .portrait::after {
   margin-top: 2.5rem;
 }
 
-.now-list {
+.now-list,
+.now-list ul {
   padding-inline-start: 1.25em;
 }
 
