@@ -5,11 +5,10 @@
     :root {
       color-scheme: light dark;
       --paper: #fdfdfa;
-      --ink: #20211f;
-      --muted: #555851;
-      --rule: #b9beb6;
-      --node: #f0f4ee;
-      --signal: #24614f;
+      --ink: #222;
+      --muted: #555;
+      --rule: #888;
+      --node: #f3f3f3;
       background: var(--paper);
       font: 17px "Times New Roman", Times, serif;
       fill: var(--ink);
@@ -17,23 +16,22 @@
     @media (prefers-color-scheme: dark) {
       :root {
         --paper: #080808;
-        --ink: #f6f6f4;
-        --muted: #c6c6c4;
-        --rule: #606660;
-        --node: #16201b;
-        --signal: #98d7be;
+        --ink: #f4f4f4;
+        --muted: #c6c6c6;
+        --rule: #808080;
+        --node: #1a1a1a;
       }
     }
     .phase { font-weight: bold; }
     .node rect { fill: var(--node); stroke: var(--rule); }
     .node text { text-anchor: middle; }
     .label { fill: var(--muted); font-style: italic; paint-order: stroke; stroke: var(--paper); stroke-width: 4; stroke-linejoin: round; }
-    .wire { fill: none; stroke: var(--signal); stroke-width: 1.5; marker-end: url(#arrow); }
+    .wire { fill: none; stroke: var(--ink); stroke-width: 1.5; marker-end: url(#arrow); }
     .data { stroke-dasharray: 4 4; }
   </style>
   <defs>
     <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="m0 0 8 4-8 4Z" fill="var(--signal)"/>
+      <path d="m0 0 8 4-8 4Z" fill="var(--ink)"/>
     </marker>
   </defs>
 
