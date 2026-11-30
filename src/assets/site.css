@@ -16,10 +16,10 @@
 
 :root {
   color-scheme: light dark;
-  --paper: light-dark(#fdfdfa, #0e0e0e);
-  --ink: light-dark(#20211f, #f3f3f1);
-  --muted: light-dark(#555851, #c0c0be);
-  --line: light-dark(#d7d8d2, #555);
+  --paper: light-dark(#fdfdfa, #080808);
+  --ink: light-dark(#20211f, #f6f6f4);
+  --muted: light-dark(#555851, #c6c6c4);
+  --line: light-dark(#d7d8d2, #606060);
   --link: light-dark(#2545a3, #a9c1ff);
   --visited: light-dark(#60437d, #d1b5ed);
   --matrix-accent: light-dark(#10602c, #85ffa1);
