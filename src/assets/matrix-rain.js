@@ -29,10 +29,10 @@ function streamAt(row) {
   }
 }
 
-export function startMatrixRain(context) {
+export function startMatrixRain(context, initiallyDark) {
   const canvas = context.canvas
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
-  let palette = onDark
+  let palette = initiallyDark ? onDark : onLight
   let columns = []
   let rows = 0
   let tick = 0

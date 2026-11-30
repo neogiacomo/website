@@ -9,7 +9,7 @@ const context = rain.getContext("2d")
 let renderer
 
 function darkTheme() {
-  const theme = root.style.colorScheme || root.dataset.theme
+  const theme = root.dataset.theme
   return theme ? theme === "dark" : systemDark.matches
 }
 
@@ -22,7 +22,6 @@ function syncThemeButton() {
 
 themeButton.addEventListener("click", () => {
   const theme = darkTheme() ? "light" : "dark"
-  root.style.removeProperty("color-scheme")
   root.dataset.theme = theme
   syncThemeButton()
   try {
@@ -46,15 +45,12 @@ function setRain(active) {
   matrixButton.setAttribute("aria-label", action)
   matrixButton.title = active ? `${action} (Esc)` : action
   rain.hidden = !active
-  // Enter on a black screen without replacing the reader's saved preference.
-  root.style.colorScheme = active ? "dark" : ""
   if (active) {
-    renderer = startMatrixRain(context)
+    renderer = startMatrixRain(context, darkTheme())
   } else {
     renderer.stop()
     renderer = undefined
   }
-  syncThemeButton()
 }
 
 matrixButton.addEventListener("click", () => setRain(rain.hidden))
