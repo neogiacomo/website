@@ -74,12 +74,6 @@ a:hover {
   outline-offset: 3px;
 }
 
-button {
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-}
-
 .reader-controls {
   display: flex;
   gap: 0.25rem;
@@ -91,10 +85,12 @@ button {
   width: 2.25rem;
   height: 2.25rem;
   padding: 0;
+  font: inherit;
   color: var(--muted);
   background: transparent;
   border: 1px solid transparent;
   border-radius: 2px;
+  cursor: pointer;
 }
 
 .reader-controls button:is(:hover, :focus-visible) {
@@ -229,7 +225,6 @@ body:has(#matrix-rain:not([hidden])) .portrait::after {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1.25rem;
-  font-size: 1rem;
 }
 
 body:has(#matrix-rain:not([hidden])) #matrix-toggle {
@@ -271,7 +266,8 @@ article header {
   margin-bottom: 1.625rem;
 }
 
-article > * + * {
+article > * + *,
+article blockquote p + p {
   margin-top: 1em;
 }
 
@@ -291,10 +287,6 @@ article blockquote {
   margin-inline: 0;
   padding-inline-start: 1rem;
   border-inline-start: 1px solid var(--line);
-}
-
-article blockquote p + p {
-  margin-top: 1em;
 }
 
 article img {
