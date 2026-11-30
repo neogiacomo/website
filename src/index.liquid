@@ -4,7 +4,9 @@ description: Giacomo Corrias (neogiacomo), software engineer.
 ---
 <header class="columns profile">
   <figure>
-    <img src="/assets/giacomo.jpg" width="216" height="252" alt="Giacomo in a cap, working at his laptop">
+    <a class="portrait" href="/assets/icon.png" aria-label="View Giacomo’s Matrix portrait">
+      <img src="/assets/giacomo.jpg" width="216" height="252" alt="Giacomo in a cap, working at his laptop">
+    </a>
     <figcaption>@{{ site.handle }}</figcaption>
   </figure>
   <hgroup>
@@ -16,14 +18,12 @@ description: Giacomo Corrias (neogiacomo), software engineer.
 
 <main class="index">
   <section class="columns" aria-labelledby="notes">
-    <div class="notes-label">
-      <h2 id="notes">Notes</h2>
-      <a href="/feed.xml" type="application/rss+xml">RSS feed</a>
-    </div>
+    <h2 id="notes">Notes</h2>
     <ul class="notes" role="list">
       {% for note in collections.notes reversed %}
         <li lang="{{ note.data.lang | default: 'en' | escape }}">
           <a href="{{ note.url | escape }}">{{ note.data.title | escape }}</a>
+          <span class="read-time" lang="en">{{ note.content | strip_html | readingMinutes }} min read</span>
           <p>{{ note.data.description | escape }}</p>
         </li>
       {% else %}
@@ -37,11 +37,3 @@ description: Giacomo Corrias (neogiacomo), software engineer.
     <p lang="la">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
   </section>
 </main>
-
-<footer class="columns contact">
-  <h2>Contact</h2>
-  <div class="links">
-    <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-    <a rel="me" href="https://github.com/{{ site.handle }}">GitHub</a>
-  </div>
-</footer>

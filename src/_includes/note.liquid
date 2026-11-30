@@ -9,13 +9,11 @@ layout: page.liquid
   <article lang="{{ lang | default: 'en' | escape }}">
     <header>
       <h1>{{ title | escape }}</h1>
-      <p class="dateline" lang="en"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%-d %B %Y' }}</time></p>
+      <p class="dateline" lang="en">
+        <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%-d %B %Y' }}</time>
+        · {{ content | strip_html | readingMinutes }} min read
+      </p>
     </header>
     {{ content }}
   </article>
-
-  <nav class="links note-links" aria-label="Note links">
-    <a href="/#notes">All notes</a>
-    <a href="{{ markdownUrl | escape }}" rel="alternate" type="text/markdown">Plain Markdown</a>
-  </nav>
 </main>

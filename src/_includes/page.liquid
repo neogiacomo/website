@@ -16,9 +16,36 @@
     <meta property="og:type" content="{% if markdownUrl %}article{% else %}website{% endif %}">
     <meta property="og:image" content="{{ site.url }}/assets/giacomo.jpg">
     <link rel="icon" type="image/png" href="/assets/icon.png">
+    <script>
+      // Apply a saved theme before first paint, even when the reader's OS prefers the other one.
+      try {
+        const theme = localStorage.getItem("reader-theme")
+        if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme
+      } catch { /* With storage disabled, CSS follows the system theme. */ }
+    </script>
     <link rel="stylesheet" href="/assets/site.css">
+    <script type="module" src="/assets/reader.js"></script>
   </head>
-  <body>
+  <body{% if markdownUrl %} class="note-page"{% endif %}>
+    <button type="button" id="theme-toggle" aria-label="B/W: dark theme" aria-pressed="false" title="Switch between light and dark" hidden>
+      <span class="swatch" aria-hidden="true"></span> B/W
+    </button>
     {{ content }}
+    <footer class="{% if markdownUrl %}note-footer{% else %}columns home-footer{% endif %}">
+      <div class="footer-row">
+        {% if markdownUrl %}
+          <nav aria-label="Site links">
+            <a href="/">{{ site.name }}</a> · <a href="/feed.xml" type="application/rss+xml">RSS</a>
+          </nav>
+        {% else %}
+          <nav class="links" aria-label="Contact links">
+            <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+            <a rel="me" href="https://github.com/{{ site.handle }}">GitHub</a>
+          </nav>
+        {% endif %}
+        <button type="button" id="matrix-toggle" aria-controls="matrix-rain" aria-pressed="false" title="Toggle falling digits (Esc to stop)" hidden>leave the matrix</button>
+      </div>
+    </footer>
+    <div id="matrix-rain" aria-hidden="true" hidden></div>
   </body>
 </html>
