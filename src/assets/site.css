@@ -163,6 +163,7 @@ body:has(#matrix-rain:not([hidden])) .portrait::after {
   margin-top: 2.5rem;
 }
 
+.intro p + p,
 .archive-link {
   margin-top: 1em;
 }
@@ -254,10 +255,6 @@ body:has(#matrix-rain:not([hidden]))::before {
   );
   mask-image: linear-gradient(transparent, black 2rem, black calc(100% - 2rem), transparent);
   opacity: 0.84;
-}
-
-.reading {
-  margin-top: 2.625rem;
 }
 
 article header {
@@ -405,7 +402,6 @@ article pre {
     margin-top: 2rem;
   }
 
-  .reading,
   article h2 {
     margin-top: 1.5rem;
   }

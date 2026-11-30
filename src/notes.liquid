@@ -1,10 +1,10 @@
 ---
 layout: page.liquid
 permalink: /notes/
-title: Notes archive
+title: Notes
 description: Essays and lecture notes on cryptography and software engineering by Giacomo Corrias.
 ---
-<main class="reading">
+<main>
   <h1>{{ title | escape }}</h1>
   <ul class="entries archive" role="list">
     {% for piece in collections.notes reversed %}

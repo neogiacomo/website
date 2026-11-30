@@ -26,17 +26,12 @@
     <script type="module" src="/assets/reader.js"></script>
   </head>
   <body>
-    {% unless page.url == '/' %}
-      <header>
-        <a href="/" rel="author">{{ site.name }}</a>
-      </header>
-    {% endunless %}
     {{ content }}
     <footer class="{% if page.url == '/' %}columns home-footer{% else %}note-footer{% endif %}">
       <div class="footer-row">
         {% if page.url != '/' %}
           <nav aria-label="Site links">
-            <a href="/">{{ site.name }}</a> · <a href="/feed.xml" type="application/rss+xml">RSS</a>
+            <a href="/" rel="author">{{ site.name }}</a> · <a href="/feed.xml" type="application/rss+xml">RSS</a>
           </nav>
         {% else %}
           <nav class="links" aria-label="Contact links">
