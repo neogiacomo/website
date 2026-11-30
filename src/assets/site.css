@@ -39,7 +39,6 @@ h1,
 h2,
 p,
 figure,
-hgroup,
 ul {
   margin: 0;
 }
@@ -123,11 +122,8 @@ button {
   row-gap: 1.125rem;
 }
 
-.profile figure {
-  grid-row: span 2;
-}
-
 .portrait {
+  grid-row: span 2;
   position: relative;
 }
 
@@ -145,13 +141,6 @@ body:has(#matrix-rain:not([hidden])) .portrait::after {
   pointer-events: none;
 }
 
-figcaption {
-  margin-top: 0.45rem;
-  white-space: nowrap;
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
 .dateline {
   margin-top: 0.625rem;
   color: var(--muted);
@@ -162,11 +151,6 @@ figcaption {
   margin-inline-start: 0.4rem;
   color: var(--muted);
   font-size: 0.875rem;
-}
-
-hgroup p {
-  margin-top: 0.25rem;
-  color: var(--muted);
 }
 
 .index,
@@ -204,6 +188,19 @@ hgroup p {
 .entries p {
   margin-top: 0.2rem;
   color: var(--muted);
+}
+
+.appearances h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.appearances ul + h3 {
+  margin-top: 1.5rem;
+}
+
+.appearances li + li {
+  margin-top: 0.5rem;
 }
 
 .links,
@@ -344,7 +341,7 @@ article pre {
     gap: 1rem;
   }
 
-  .profile figure {
+  .portrait {
     width: clamp(5.25rem, 22vw, 6rem);
   }
 

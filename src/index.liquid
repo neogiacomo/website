@@ -3,16 +3,10 @@ layout: page.liquid
 description: Giacomo Corrias is a software architect in South Sardinia and a senior software engineer at The Interfold.
 ---
 <header class="columns profile">
-  <figure>
-    <div class="portrait">
-      <img src="/assets/giacomo.jpg" width="216" height="252" alt="Giacomo in a cap, working at his laptop">
-    </div>
-    <figcaption>@{{ site.handle }}</figcaption>
+  <figure class="portrait">
+    <img src="/assets/giacomo.jpg" width="216" height="252" alt="Giacomo in a cap, working at his laptop">
   </figure>
-  <hgroup>
-    <h1>{{ site.name }}</h1>
-    <p>Software engineer</p>
-  </hgroup>
+  <h1>{{ site.name }}</h1>
   <div class="intro">
     <p>
       I’m a software architect based in South Sardinia and a senior software engineer at <a href="https://theinterfold.com/">The Interfold</a>.
@@ -51,31 +45,52 @@ description: Giacomo Corrias is a software architect in South Sardinia and a sen
     <h2 id="cv">CV</h2>
     <ul class="entries" role="list">
       <li>
-        2025–present · <a href="https://www.gnosisguild.org/">Gnosis Guild</a>
-        <p>I work on threshold encryption in Rust and zero-knowledge circuits in Noir for The Interfold.</p>
+        2025–present · <a href="https://theinterfold.com/">The Interfold</a>
+        <p>I work on threshold encryption in Rust and write zero-knowledge circuits in Noir that verify key generation, encryption, and decryption.</p>
       </li>
       <li>
         2022–2025 · Ethereum Foundation, PSE
-        <p>I led <a href="https://github.com/privacy-ethereum/p0tion">p0tion</a> and helped coordinate the <a href="https://github.com/semaphore-protocol/semaphore">Semaphore</a> v4 trusted setup, with more than 350 contributors.</p>
+        <p>
+          I led <a href="https://github.com/privacy-ethereum/p0tion">p0tion</a>, which automates trusted setup ceremonies, and <a href="https://github.com/privacy-ethereum/excubiae">Excubiae</a>, which lets developers reuse access rules across smart contracts.
+          I helped write the <a href="https://github.com/semaphore-protocol/semaphore">Semaphore</a> v4 specification and coordinate its trusted setup with more than 350 contributors.
+          I also helped refactor the circuits and smart contracts behind <a href="https://github.com/privacy-ethereum/maci">MACI</a>’s private voting system.
+        </p>
       </li>
       <li>
         2020–2021 · <a href="https://linksfoundation.com/">LINKS Foundation</a>
-        <p>I researched decentralized data marketplaces.</p>
+        <p>
+          I researched decentralized data marketplaces, autonomous agents, and how decentralized organizations govern themselves.
+          I contributed to <a href="https://mediaverse-project.eu/">MediaVerse</a>, an EU project that let creators share media while retaining their rights, and built full-stack applications on Ethereum and EOSIO with <a href="https://www.overtheblock.io/">OverTheBlock</a>.
+        </p>
       </li>
     </ul>
   </section>
 
-  <section class="columns" aria-labelledby="appearances">
+  <section class="columns appearances" aria-labelledby="appearances">
     <h2 id="appearances">Appearances</h2>
-    <ul class="entries" role="list">
-      <li>
-        <a href="https://convegni.unica.it/dlt2026/scientific-school/">Zero-knowledge circuits</a>
-        <p>DLT 2026, Pula · <a href="/notes/zk-lecture-notes/">Lecture notes</a></p>
-      </li>
-      <li>
-        <a href="https://www.youtube.com/watch?v=Tq7CVqDE_P4">Combining ZK, MPC and FHE</a>
-        <p>Devcon SEA 2024, Bangkok</p>
-      </li>
-    </ul>
+    <div>
+      <h3>Talks and interviews</h3>
+      <ul class="entries" role="list">
+        <li>2026 · <a href="https://convegni.unica.it/dlt2026/scientific-school/">Zero-knowledge circuits</a>, DLT Scientific School, Pula (<a href="/notes/zk-lecture-notes/">lecture notes</a>).</li>
+        <li>2026 · <a href="https://blog.theinterfold.com/mee/">Building privacy into execution</a>, an interview with The Interfold.</li>
+        <li>2026 · <a href="https://blog.theinterfold.com/how-trust-works-in-shared-computation/">How Trust Works in Shared Computation</a>, a conversation with Enrico Bottazzi and Auryn Macmillan.</li>
+        <li>2025 · <a href="https://x.com/ETHRome/status/1971606183799902473">A conversation about Enclave</a> with ETHRome and urbe.eth.</li>
+        <li>2024 · <a href="https://www.youtube.com/watch?v=Tq7CVqDE_P4">The Combination of ZKP +/- MPC +/- FHE</a>, Devcon SEA, Bangkok.</li>
+        <li>2024 · Making Collaborative Research Privacy-Preserving, PSE side event at <a href="https://2024.edcon.io/">EDCON</a>, Tokyo.</li>
+        <li>2024 · <a href="https://www.youtube.com/watch?v=OhG_JE6wxsA">The Cryptographic (r)evolution</a>, Futuru.</li>
+        <li>2024 · <a href="https://web.unica.it/unica/it/dip_matinfo_s2_ss11.page" lang="it">Storie di Alumni del DMI</a>, University of Cagliari Open Week.</li>
+        <li>2024 · <a href="https://www.youtube.com/watch?v=kfMa5EHn9Bw">Manage Groups with Bandada</a>, ETHGlobal Circuit Breaker workshop.</li>
+        <li>2023 · <a href="https://www.youtube.com/watch?v=aw-zLeE3UYA">ZuAuth Package</a> with Cedoor, Progcrypto at Devconnect, Istanbul.</li>
+        <li>2022 · <a href="https://www.youtube.com/watch?v=yoWn-hDG7-Y&amp;t=10850s">Introducing the QFI Round</a>, ETHBarcelona.</li>
+      </ul>
+
+      <h3>Hackathons</h3>
+      <ul class="entries" role="list">
+        <li>2025 · Judge at <a href="https://taikai.network/en/ethrome/hackathons/2025/overview">ETHRome III</a>, <a href="https://github.com/web3privacy/hackathon-2025-berlin">W3PN HACK I</a>, and the <a href="https://zk-online-hackathon-for-web3-builders.devfolio.co/speakers-judges">ZK Online Hackathon for Web3 Builders</a>.</li>
+        <li>2024 · Built <a href="https://devfolio.co/projects/ntte-c5ff">n0tte</a> with Francesco Pisu at ZK Hack Kraków.</li>
+        <li>2024 · Mentor at <a href="https://taikai.network/en/cryptocanal/hackathons/ethdam2024/overview">ETHDam</a> and <a href="https://ethglobal.com/events/circuitbreaker">ETHGlobal Circuit Breaker</a>.</li>
+        <li>2023 · Mentor at <a href="https://taikai.network/en/ethrome/hackathons/ethrome-23/overview">ETHRome I</a>.</li>
+      </ul>
+    </div>
   </section>
 </main>

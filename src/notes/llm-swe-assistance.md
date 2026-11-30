@@ -1,7 +1,8 @@
 ---
 title: "AI-Assisted Software Engineering"
-description: "My thoughts on AI-assisted software engineering."
+description: Which parts of my work can I hand to a model, and which decisions do I need to make myself?
 date: 2026-05
+featured: 3
 ---
 
 > Thanks to [Federica](https://www.linkedin.com/in/federicafulghesu/), [Cedoor](https://cedoor.dev/), [Mauro](https://mauroerta.me/) for the feedback and review.
@@ -43,7 +44,7 @@ For boring, repetitive work that follows rules rather than requiring judgment (f
 
 ### Posture
 
-These days I keep coming back to the concept of [mental posture](/notes/mental-posture/) and find myself applying it directly to my AI workflow. I do not like exotic configurations: no API keys managed or centralized everywhere, no agents running on my machine while I sleep, no complex MCP orchestrations. Most of the effort spent deploying and maintaining these setups is what I refer to as _displacement activity_: spending enormous time on the environment and relatively little time on the work the environment is supposed to support. When my attention gets redirected to the latest AI gadget, the question I ask myself is: _Does this reduce friction in the parts that do not require my judgment, so my judgment is available when it actually matters?_ If yes, it is worth it. If it only makes the commodity parts faster, the gain is marginal.
+These days I keep coming back to the concept of mental posture and find myself applying it directly to my AI workflow. I do not like exotic configurations: no API keys managed or centralized everywhere, no agents running on my machine while I sleep, no complex MCP orchestrations. Most of the effort spent deploying and maintaining these setups is what I refer to as _displacement activity_: spending enormous time on the environment and relatively little time on the work the environment is supposed to support. When my attention gets redirected to the latest AI gadget, the question I ask myself is: _Does this reduce friction in the parts that do not require my judgment, so my judgment is available when it actually matters?_ If yes, it is worth it. If it only makes the commodity parts faster, the gain is marginal.
 
 I apply the same logic to [SKILLs](https://dev.to/ross_white/what-are-ai-skills-a-beginners-guide-to-modular-ai-capabilities-202a). I have some, but I find them hard to maintain over time, and the same seems to apply to [memory](https://arxiv.org/pdf/2603.07670). I do not download or use skills written by other people because they are not tailored to my context, and it is far easier to generate one ad-hoc directly using the model itself (as happens for the prompts). What I do think is worth the effort is a well-written default mode of operation, a base configuration that shapes how the model behaves across all interactions. For example, this is mine for [Claude](https://gist.github.com/neogiacomo/461ea84c69ca1eb3149084104ba424fc#file-claude-md), which I use as a general thinking amplifier more than an executor, while I have a completely different one for [Cursor](https://gist.github.com/neogiacomo/461ea84c69ca1eb3149084104ba424fc#file-cursor-md), oriented specifically toward software engineering and coding assistance. My approach and the reasoning behind each tool choice are in the appendix at the end.
 
