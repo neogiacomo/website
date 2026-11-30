@@ -8,7 +8,6 @@ export default function (eleventy) {
   })
   eleventy.setLiquidOptions({ timezoneOffset: 0 })
   eleventy.amendLibrary("md", markdown => {
-    // Eleventy disables indented code blocks; keep both standard Markdown code syntaxes for notes.
     markdown.enable("code")
     markdown.use(katex, { output: "mathml" })
   })

@@ -26,9 +26,7 @@ themeButton.addEventListener("click", () => {
   syncThemeButton()
   try {
     localStorage.setItem("reader-theme", theme)
-  } catch {
-    // The choice still works for this page if storage is unavailable.
-  }
+  } catch {}
 })
 systemDark.addEventListener("change", syncThemeButton)
 window.addEventListener("storage", event => {

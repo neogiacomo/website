@@ -1,6 +1,6 @@
 export default {
   layout: "note.liquid",
-  tags: ["writing"],
+  tags: ["notes"],
   eleventyComputed: {
     markdownUrl: ({ page }) => `${page.url.replace(/\/$/, "")}.md`,
   },

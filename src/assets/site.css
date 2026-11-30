@@ -163,7 +163,6 @@ body:has(#matrix-rain:not([hidden])) .portrait::after {
   margin-top: 2.5rem;
 }
 
-.intro p + p,
 .archive-link {
   margin-top: 1em;
 }
@@ -240,7 +239,6 @@ body:has(#matrix-rain:not([hidden])) #matrix-toggle {
   pointer-events: none;
 }
 
-/* Dim the grid under the reading column; keep the rain bright in the margins. */
 body:has(#matrix-rain:not([hidden]))::before {
   content: "";
   position: absolute;

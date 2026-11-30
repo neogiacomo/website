@@ -41,7 +41,6 @@ export function startMatrixRain(context, initiallyDark) {
   function paint(stream, index, fullTrail = false) {
     const x = index * cellSize
     context.font = stream.font
-    // A glyph stays in its terminal cell. Repaint it only as the passing head changes its shade.
     for (let shade = 0; shade < palette.length; shade++) {
       context.fillStyle = palette[shade]
       const start = stream.stops[shade]

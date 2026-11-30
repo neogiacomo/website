@@ -1,44 +1,39 @@
 ---
 layout: page.liquid
-description: Giacomo Corrias is a software architect in South Sardinia and a senior software engineer at The Interfold.
+description: Giacomo Corrias is a senior software engineer based in South Sardinia, working on collaborative confidential computation at The Interfold.
 ---
 <header class="columns profile">
   <figure class="portrait">
     <img src="/assets/giacomo.jpg" width="216" height="252" alt="Giacomo in a cap, working at his laptop">
   </figure>
   <h1>{{ site.name }}</h1>
-  <div class="intro">
-    <p>
-      I’m a software architect based in South Sardinia and a senior software engineer at <a href="https://theinterfold.com/">The Interfold</a>.
-      We build infrastructure that lets people compute a shared result while keeping their individual inputs private.
-      Before that, I worked with the Ethereum Foundation’s <a href="https://pse.dev/">PSE team</a> on privacy tools including <a href="https://github.com/semaphore-protocol/semaphore">Semaphore</a> and <a href="https://github.com/privacy-ethereum/p0tion">p0tion</a>.
-    </p>
-    <p>Lately I’ve been building software with AI and trying to leave behind the kind of code I’d be happy to inherit (even if the next maintainer is an agent).</p>
-  </div>
+  <p class="intro">
+    I am a senior software engineer based in South Sardinia.
+    I am currently working at <a href="https://theinterfold.com/">The Interfold</a>, where I build infrastructure for collaborative confidential computation, mixing blockchain, programmable cryptography and economics.
+    Before that, I worked at the Ethereum Foundation (<a href="https://pse.dev/">PSE Team</a>) on privacy-preserving explorations focused on core infrastructure and developer experience.
+    Lately, I have been doing research on AI-native software engineering (swarms of agents, deterministic simulation testing) in order to answer questions about trade-offs in ownership of the design and codebase, maintain-vs-rewrite decisions, risks, and entropy/slop, all while avoiding being eaten by agentic FOMO &amp; psyops!
+  </p>
 </header>
 
 <main class="index">
-  <section class="columns" aria-labelledby="writing">
-    <h2 id="writing">Writing</h2>
+  <section class="columns" aria-labelledby="notes">
+    <h2 id="notes">Notes</h2>
     <div>
-      {% assign featured = collections.writing | where: "data.featured" | sort: "data.featured" %}
+      {% assign featured = collections.notes | where: "data.featured" | sort: "data.featured" %}
       <ul class="entries" role="list">
         {% for piece in featured %}
           <li lang="{{ piece.data.lang | default: 'en' | escape }}">
             <a href="{{ piece.url | escape }}">{{ piece.data.title | escape }}</a>
-            <span class="entry-meta" lang="en">
-              {{ piece.content | strip_html | readingMinutes }} min read
-            </span>
             <p>{{ piece.data.description | escape }}</p>
           </li>
         {% endfor %}
       </ul>
-      <p class="archive-link"><a href="/notes/">All writing</a></p>
+      <p class="archive-link"><a href="/notes/">All notes</a></p>
     </div>
   </section>
 
-  <section class="columns" aria-labelledby="cv">
-    <h2 id="cv">CV</h2>
+  <section class="columns" aria-labelledby="experiences">
+    <h2 id="experiences">Experiences</h2>
     <ul class="entries" role="list">
       <li>
         2025–present · <a href="https://theinterfold.com/">The Interfold</a>

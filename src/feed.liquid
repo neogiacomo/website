@@ -5,11 +5,11 @@ eleventyExcludeFromCollections: true
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>{{ site.name | escape }} · Writing</title>
+    <title>{{ site.name | escape }} · Notes</title>
     <link>{{ site.url }}/</link>
-    <description>Writing by {{ site.name | escape }}.</description>
+    <description>Notes by {{ site.name | escape }}.</description>
     <atom:link href="{{ site.url }}/feed.xml" rel="self" type="application/rss+xml"/>
-    {% for note in collections.writing reversed %}
+    {% for note in collections.notes reversed %}
       {% assign entryUrl = note.url | prepend: site.url | escape %}
       <item>
         <title>{{ note.data.title | escape }}</title>
