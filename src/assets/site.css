@@ -309,6 +309,13 @@ article img {
   height: auto;
 }
 
+article math {
+  max-width: 100%;
+  padding-block: 0.25em;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
 article pre {
   overflow-x: auto;
 }
