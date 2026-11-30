@@ -1,4 +1,4 @@
-import katex from "@traptitech/markdown-it-katex"
+import markdownMath from "./lib/markdown-math.js"
 
 export default function (eleventy) {
   eleventy.addPassthroughCopy("src/assets")
@@ -9,12 +9,7 @@ export default function (eleventy) {
   eleventy.setLiquidOptions({ timezoneOffset: 0 })
   eleventy.amendLibrary("md", markdown => {
     markdown.enable("code")
-    markdown.use(katex, { output: "mathml" })
-    for (const rule of ["math_inline", "math_block"]) {
-      const renderMath = markdown.renderer.rules[rule]
-      markdown.renderer.rules[rule] = (...args) =>
-        renderMath(...args).replace('<span class="katex">', '<span class="katex" tabindex="0">')
-    }
+    markdown.use(markdownMath)
   })
 }
 
