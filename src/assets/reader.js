@@ -56,3 +56,13 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape" && !rain.hidden) setRain(false)
 })
 matrixButton.hidden = !context
+
+const equations = document.querySelectorAll(".katex")
+if (equations.length && typeof ResizeObserver !== "undefined") {
+  const observer = new ResizeObserver(entries => {
+    for (const { target } of entries) {
+      target.tabIndex = target.scrollWidth > target.clientWidth ? 0 : -1
+    }
+  })
+  for (const equation of equations) observer.observe(equation)
+}

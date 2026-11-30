@@ -16,12 +16,7 @@
     <meta property="og:type" content="{% if markdownUrl %}article{% else %}website{% endif %}">
     <meta property="og:image" content="{{ site.url }}/assets/giacomo.jpg">
     <link rel="icon" type="image/png" href="/assets/icon.png">
-    <script>
-      try {
-        const theme = localStorage.getItem("reader-theme")
-        if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme
-      } catch {}
-    </script>
+    <script src="/assets/theme.js"></script>
     <link rel="stylesheet" href="/assets/site.css">
     <script type="module" src="/assets/reader.js"></script>
   </head>
