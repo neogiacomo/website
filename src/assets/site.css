@@ -309,6 +309,31 @@ article img {
   height: auto;
 }
 
+.protocol-figure {
+  max-width: 26rem;
+  margin: 1.75em auto;
+}
+
+.protocol-figure figcaption {
+  margin-bottom: 0.875rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.protocol-figure figcaption strong {
+  display: block;
+  color: var(--ink);
+}
+
+.protocol-figure > a,
+.protocol-figure img {
+  display: block;
+}
+
+.protocol-figure img {
+  width: 100%;
+}
+
 article math {
   max-width: 100%;
   padding-block: 0.25em;

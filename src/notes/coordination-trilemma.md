@@ -65,10 +65,15 @@ First, when architecture is deployed, a ZKP is created to verify that all crypto
 
 The following diagram illustrates the sequence and connections among the ciphernodes cryptographic operations and zero-knowledge circuits.
 
-[![How the committee, aggregator, users, compute provider, and blockchain exchange keys, ciphertexts, and proofs across the four phases.](/assets/coordination-trilemma/phases.png)](/assets/coordination-trilemma/phases.png)
+<figure class="protocol-figure" id="protocol-sequence">
+  <figcaption><strong>Figure 1. Protocol messages</strong> Read down for time. Follow each arrow from the sender’s dot to the recipient.</figcaption>
+  <a href="/assets/coordination-trilemma/phases.svg"><img src="/assets/coordination-trilemma/phases.svg" width="480" height="1016" loading="lazy" alt="Five lifelines show the committee generating keys, the aggregator posting the threshold key, users submitting inputs, the compute provider returning ciphertext, and the committee and aggregator decrypting the result."></a>
+</figure>
 
 <details>
-<summary>Sequence diagram source</summary>
+<summary>Original sequence diagram and Mermaid source</summary>
+
+[Original Interfold sequence diagram (PNG)](/assets/coordination-trilemma/phases.png)
 
 ```mermaid
 sequenceDiagram
@@ -121,10 +126,15 @@ sequenceDiagram
 
 One thing worth noticing is that the circuits across phases are not isolated — they are linked together through cryptographic commitments. FHE keys and, more generally, polynomials under post-quantum secure parameters for the BFV scheme are large objects, far too costly to publish on-chain. Instead, each circuit commits to its outputs using [SAFE](https://hackmd.io/@7dpNYqjKQGeYC7wMlPxHtQ/ByIbpfX9c), an efficient hashing framework built on top of [Keccak256](https://keccak.team/keccak.html) and [Poseidon2](https://eprint.iacr.org/2023/323). Downstream circuits then take the expected commitment as a public input and the underlying values as private inputs, recompute the commitment inside the circuit, and verify that it matches. This is how, for example, _C1_ (key generation) connects to _C5_ (public key aggregation): _C5_ verifies the commitment produced by _C1_ without the raw polynomials ever appearing on-chain — only the compact commitment needs to be published, since on-chain verification operates solely over the circuit's public inputs. The following diagram represents the _chain of accountability_: ciphernodes cannot substitute different values between phases, and consistency is guaranteed throughout the entire protocol thanks to cryptographic commitments.
 
-[![How commitments from key generation and share distribution link the circuits for aggregation, encryption, and threshold decryption.](/assets/coordination-trilemma/commitments.png)](/assets/coordination-trilemma/commitments.png)
+<figure class="protocol-figure" id="circuit-commitments">
+  <figcaption><strong>Figure 2. Circuit dependencies</strong> Solid arrows trace the commitments each circuit checks. Dashed arrows carry ciphertext or plaintext.</figcaption>
+  <a href="/assets/coordination-trilemma/commitments.svg"><img src="/assets/coordination-trilemma/commitments.svg" width="480" height="1024" loading="lazy" alt="The key and noise contributions branch into share encryption and decryption. The public key branch feeds user encryption; the branches meet at C6 before C7 combines the decryption shares."></a>
+</figure>
 
 <details>
-<summary>Commitment diagram source</summary>
+<summary>Original commitment diagram and Mermaid source</summary>
+
+[Original Interfold commitment diagram (PNG)](/assets/coordination-trilemma/commitments.png)
 
 ```mermaid
 %%{init: {'flowchart': {'nodeSpacing': 60, 'rankSpacing': 60}}}%%
