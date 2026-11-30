@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% capture pageTitle %}{% if title %}{{ title }} · {% endif %}{{ site.name }}{% endcapture %}
+    <title>{{ pageTitle | escape }}</title>
+    <meta name="author" content="{{ site.name | escape }}">
+    <meta name="description" content="{{ description | escape }}">
+    <link rel="canonical" href="{{ site.url }}{{ page.url | escape }}">
+    <link rel="alternate" type="application/rss+xml" title="Notes by {{ site.name }}" href="/feed.xml">
+    {% if markdownUrl %}<link rel="alternate" type="text/markdown" href="{{ markdownUrl | escape }}">{% endif %}
+    <meta property="og:title" content="{{ pageTitle | escape }}">
+    <meta property="og:description" content="{{ description | escape }}">
+    <meta property="og:url" content="{{ site.url }}{{ page.url | escape }}">
+    <meta property="og:type" content="{% if markdownUrl %}article{% else %}website{% endif %}">
+    <meta property="og:image" content="{{ site.url }}/assets/giacomo.jpg">
+    <link rel="icon" type="image/png" href="/assets/icon.png">
+    <link rel="stylesheet" href="/assets/site.css">
+  </head>
+  <body>
+    {{ content }}
+  </body>
+</html>

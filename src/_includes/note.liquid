@@ -1,0 +1,21 @@
+---
+layout: page.liquid
+---
+<header class="note-header">
+  <a href="/" rel="author"><img src="/assets/icon.png" width="32" height="32" alt="">{{ site.name }}</a>
+</header>
+
+<main class="reading">
+  <article lang="{{ lang | default: 'en' | escape }}">
+    <header>
+      <h1>{{ title | escape }}</h1>
+      <p class="dateline" lang="en"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%-d %B %Y' }}</time></p>
+    </header>
+    {{ content }}
+  </article>
+
+  <nav class="links note-links" aria-label="Note links">
+    <a href="/#notes">All notes</a>
+    <a href="{{ markdownUrl | escape }}" rel="alternate" type="text/markdown">Plain Markdown</a>
+  </nav>
+</main>

@@ -1,0 +1,11 @@
+---
+pagination:
+  data: collections.notes
+  size: 1
+  alias: note
+permalink: "{{ note.data.markdownUrl }}"
+eleventyExcludeFromCollections: true
+---
+# {{ note.data.title }}
+
+{{ note.rawInput }}
