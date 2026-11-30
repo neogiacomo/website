@@ -195,6 +195,9 @@ hgroup p {
 .index,
 .note-footer {
   margin-top: 2.75rem;
+}
+
+.note-footer {
   padding-top: 1.75rem;
   border-top: 1px solid var(--line);
 }
@@ -333,6 +336,9 @@ article pre {
   .index,
   .note-footer {
     margin-top: 2rem;
+  }
+
+  .note-footer {
     padding-top: 1.375rem;
   }
 
