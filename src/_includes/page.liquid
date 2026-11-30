@@ -27,9 +27,6 @@
     <script type="module" src="/assets/reader.js"></script>
   </head>
   <body{% if markdownUrl %} class="note-page"{% endif %}>
-    <button type="button" id="theme-toggle" aria-label="B/W: dark theme" aria-pressed="false" title="Switch between light and dark" hidden>
-      <span class="swatch" aria-hidden="true"></span> B/W
-    </button>
     {{ content }}
     <footer class="{% if markdownUrl %}note-footer{% else %}columns home-footer{% endif %}">
       <div class="footer-row">
@@ -43,9 +40,19 @@
             <a rel="me" href="https://github.com/{{ site.handle }}">GitHub</a>
           </nav>
         {% endif %}
-        <button type="button" id="matrix-toggle" aria-controls="matrix-rain" title="Toggle falling digits (Esc to stop)" hidden>enter the matrix</button>
+        <div class="reader-controls" role="group" aria-label="Reader controls">
+          <button type="button" id="theme-toggle" aria-label="Dark theme" aria-pressed="false" title="Switch theme" hidden>
+            <span class="swatch" aria-hidden="true"></span>
+          </button>
+          <button type="button" id="matrix-toggle" aria-label="enter the matrix" aria-controls="matrix-rain" title="enter the matrix" hidden>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false">
+              <path d="M4 2v3m0 2v3m6-5v4m0 2v3m6-13v3m0 2v3"/>
+              <path d="M4 12v2m6 2v2m6-7v2" stroke-width="2.8"/>
+            </svg>
+          </button>
+        </div>
       </div>
     </footer>
-    <div id="matrix-rain" aria-hidden="true" hidden></div>
+    <canvas id="matrix-rain" width="0" height="0" aria-hidden="true" hidden></canvas>
   </body>
 </html>

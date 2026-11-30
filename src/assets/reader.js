@@ -1,17 +1,28 @@
+import { startMatrixRain } from "./matrix-rain.js"
+
 const root = document.documentElement
 const themeButton = document.getElementById("theme-toggle")
 const systemDark = window.matchMedia("(prefers-color-scheme: dark)")
+const matrixButton = document.getElementById("matrix-toggle")
+const rain = document.getElementById("matrix-rain")
+const context = rain.getContext("2d")
+let renderer
 
 function darkTheme() {
-  return root.dataset.theme ? root.dataset.theme === "dark" : systemDark.matches
+  const theme = root.style.colorScheme || root.dataset.theme
+  return theme ? theme === "dark" : systemDark.matches
 }
 
 function syncThemeButton() {
-  themeButton.setAttribute("aria-pressed", String(darkTheme()))
+  const dark = darkTheme()
+  themeButton.setAttribute("aria-pressed", String(dark))
+  themeButton.title = dark ? "Switch to light theme" : "Switch to dark theme"
+  renderer?.setDark(dark)
 }
 
 themeButton.addEventListener("click", () => {
   const theme = darkTheme() ? "light" : "dark"
+  root.style.removeProperty("color-scheme")
   root.dataset.theme = theme
   syncThemeButton()
   try {
@@ -30,38 +41,24 @@ window.addEventListener("storage", event => {
 syncThemeButton()
 themeButton.hidden = false
 
-const matrixButton = document.getElementById("matrix-toggle")
-const rain = document.getElementById("matrix-rain")
-
-function makeStream() {
-  const stream = document.createElement("span")
-  const length = 7 + Math.floor(Math.random() * 12)
-  const seconds = 3 + Math.random() * 4
-  stream.textContent = Array.from({ length }, () => Math.floor(Math.random() * 10)).join("\n")
-  stream.style.animationDuration = `${seconds}s`
-  stream.style.animationDelay = `${-Math.random() * seconds}s`
-  return stream
-}
-
-const resizeRain = new ResizeObserver(() => {
-  const columns = Math.ceil(rain.clientWidth / 32)
-  while (rain.childElementCount < columns) rain.append(makeStream())
-  while (rain.childElementCount > columns) rain.lastElementChild.remove()
-})
-
 function setRain(active) {
-  matrixButton.textContent = active ? "leave the matrix" : "enter the matrix"
+  const action = active ? "leave the matrix" : "enter the matrix"
+  matrixButton.setAttribute("aria-label", action)
+  matrixButton.title = active ? `${action} (Esc)` : action
   rain.hidden = !active
+  // Enter on a black screen without replacing the reader's saved preference.
+  root.style.colorScheme = active ? "dark" : ""
   if (active) {
-    resizeRain.observe(rain)
+    renderer = startMatrixRain(context)
   } else {
-    resizeRain.disconnect()
-    rain.replaceChildren()
+    renderer.stop()
+    renderer = undefined
   }
+  syncThemeButton()
 }
 
 matrixButton.addEventListener("click", () => setRain(rain.hidden))
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && !rain.hidden) setRain(false)
 })
-matrixButton.hidden = false
+matrixButton.hidden = !context

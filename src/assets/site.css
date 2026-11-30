@@ -16,14 +16,13 @@
 
 :root {
   color-scheme: light dark;
-  --paper: light-dark(#fdfdfa, #131413);
-  --ink: light-dark(#20211f, #eeeee9);
-  --muted: light-dark(#555851, #b8bcb5);
-  --line: light-dark(#d7d8d2, #41443e);
+  --paper: light-dark(#fdfdfa, #0e0e0e);
+  --ink: light-dark(#20211f, #f3f3f1);
+  --muted: light-dark(#555851, #c0c0be);
+  --line: light-dark(#d7d8d2, #555);
   --link: light-dark(#2545a3, #a9c1ff);
   --visited: light-dark(#60437d, #d1b5ed);
-  --rain: light-dark(#268b4c, #34cc64);
-  --rain-tip: light-dark(#10602c, #c4ffce);
+  --matrix-accent: light-dark(#10602c, #85ffa1);
   background: var(--paper);
 }
 
@@ -40,19 +39,20 @@
 }
 
 body {
-  max-width: 43rem;
+  max-width: 40.4375rem;
   margin: 0 auto;
-  padding: clamp(1rem, 3vw, 2.5rem) 1.375rem 3rem;
+  padding: clamp(1.5rem, 5vw, 2.625rem) 1rem;
   color: var(--ink);
   font-family: "Helvetica Neue", Arimo, Helvetica, Arial, sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.55;
+  font-size: 1rem;
+  line-height: 1.618;
   overflow-wrap: break-word;
+  position: relative;
   isolation: isolate;
 }
 
 body.note-page {
-  max-width: 36rem;
+  font-family: "Times New Roman", Times, serif;
 }
 
 h1,
@@ -65,17 +65,15 @@ ul {
 }
 
 h1 {
-  font-size: clamp(1.875rem, 5vw, 2.25rem);
-  font-weight: 500;
-  letter-spacing: -0.045em;
-  line-height: 1.12;
+  font-size: 1.625rem;
+  font-weight: 400;
+  line-height: 1.236;
 }
 
 h2 {
   font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.45;
-  letter-spacing: -0.02em;
 }
 
 a {
@@ -103,25 +101,31 @@ button {
   cursor: pointer;
 }
 
-#theme-toggle {
+.reader-controls {
   display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  margin: 0 0 1rem auto;
-  padding: 0.2rem 0.5rem;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  background: var(--paper);
-  font-size: 0.875rem;
+  gap: 0.25rem;
 }
 
-#theme-toggle:hover {
-  border-color: currentColor;
+.reader-controls button {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 2px;
+}
+
+.reader-controls button:is(:hover, :focus-visible) {
+  color: var(--ink);
+  border-color: var(--line);
 }
 
 .swatch {
-  width: 0.8em;
-  height: 0.8em;
+  width: 1rem;
+  height: 1rem;
   border: 1px solid currentColor;
   border-radius: 50%;
   background: linear-gradient(to right, currentColor 50%, transparent 50%);
@@ -130,7 +134,7 @@ button {
 .columns {
   display: grid;
   grid-template-columns: 7.5rem minmax(0, 1fr);
-  column-gap: 2.75rem;
+  column-gap: 2rem;
   align-items: baseline;
 }
 
@@ -154,7 +158,8 @@ button {
   height: auto;
 }
 
-.portrait:focus-visible img {
+.portrait:focus-visible img,
+body:has(#matrix-rain:not([hidden])) .portrait img {
   opacity: 0;
 }
 
@@ -164,21 +169,22 @@ button {
   }
 }
 
-figcaption,
-.dateline {
+figcaption {
   margin-top: 0.45rem;
+  white-space: nowrap;
   color: var(--muted);
   font-size: 0.875rem;
+}
+
+.dateline {
+  margin-top: 0.625rem;
+  color: var(--muted);
 }
 
 .read-time {
   white-space: nowrap;
   color: var(--muted);
   font-size: 0.875rem;
-}
-
-figcaption {
-  white-space: nowrap;
 }
 
 hgroup p {
@@ -233,64 +239,41 @@ hgroup p {
 .footer-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1.25rem;
   font-size: 1rem;
 }
 
-#matrix-toggle {
-  padding: 0.25rem 0;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font-size: 0.875rem;
-  text-decoration: underline dotted;
-  text-underline-offset: 0.2em;
-}
-
 body:has(#matrix-rain:not([hidden])) #matrix-toggle {
-  color: var(--rain-tip);
-  text-decoration-style: solid;
+  color: var(--matrix-accent);
 }
 
 #matrix-rain {
   position: fixed;
   inset: 0;
-  z-index: -1;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-around;
-  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
   pointer-events: none;
-  user-select: none;
-  opacity: 0.65;
 }
 
-#matrix-rain span {
-  background: linear-gradient(transparent, var(--rain) 65%, var(--rain-tip));
-  background-clip: text;
-  color: transparent;
-  font:
-    1rem/1.05 ui-monospace,
-    monospace;
-  white-space: pre;
-  animation: digit-fall 5s linear infinite;
-}
-
-@keyframes digit-fall {
-  from {
-    transform: translateY(-100%);
-  }
-  to {
-    transform: translateY(100vh);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #matrix-rain span {
-    animation-play-state: paused;
-  }
+/* Dim the grid under the reading column; keep the rain bright in the margins. */
+body:has(#matrix-rain:not([hidden]))::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--paper) 1rem,
+    var(--paper) calc(100% - 1rem),
+    transparent
+  );
+  mask-image: linear-gradient(transparent, black 2rem, black calc(100% - 2rem), transparent);
+  opacity: 0.84;
 }
 
 .note-header a {
@@ -301,11 +284,11 @@ body:has(#matrix-rain:not([hidden])) #matrix-toggle {
 }
 
 .reading {
-  margin-top: 2.75rem;
+  margin-top: 2.625rem;
 }
 
 article header {
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.625rem;
 }
 
 article > * + * {
@@ -313,7 +296,9 @@ article > * + * {
 }
 
 article h2 {
-  margin-top: 1.75em;
+  margin-top: 2.625rem;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 article img {
