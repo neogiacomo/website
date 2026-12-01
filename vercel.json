@@ -1,6 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "eleventy",
+  "git": {
+    "deploymentEnabled": {
+      "neogiacomo/plain-site": false
+    }
+  },
   "installCommand": "bun install --frozen-lockfile",
   "buildCommand": "bun run build",
   "headers": [
