@@ -3,14 +3,6 @@
   "framework": "eleventy",
   "installCommand": "bun install --frozen-lockfile",
   "buildCommand": "bun run build",
-  "redirects": [
-    { "source": "/writings{/}?", "destination": "/notes/", "permanent": true },
-    {
-      "source": "/writings/:slug(coordination-trilemma|llm-swe-assistance|the-architect-era|zk-lecture-notes){/}?",
-      "destination": "/notes/:slug/",
-      "permanent": true
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",
