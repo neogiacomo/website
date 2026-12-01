@@ -4,7 +4,7 @@ Giacomo Corrias’s personal site. Eleventy turns Markdown notes and HTML templa
 
 With Bun and Node.js 22.12 or later, run `bun install --frozen-lockfile` and `bun run dev` to serve the site at <http://localhost:3000>. `bun run build` writes `_site/`; `bun run start` previews that build.
 
-Vercel serves `_site/` using the headers and redirects in `vercel.json`. Run `bun audit` after dependency updates.
+Vercel serves `_site/` using the headers in `vercel.json`. Run `bun audit` after dependency updates.
 
 Edit the bio, Now, Experiences, and Appearances in `src/index.liquid`. Notes in `src/notes/` have a title, description, date, and Markdown body. Use `YYYY-MM` for month-only dates or `YYYY-MM-DD` for a specific day. Set `lang` if the note is not in English. Use `$…$` for inline math and `$$…$$` for display blocks; KaTeX renders both to MathML at build time.
 
