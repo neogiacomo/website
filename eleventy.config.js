@@ -2,6 +2,9 @@ import markdownMath from "./lib/markdown-math.js"
 
 export default function (eleventy) {
   eleventy.addPassthroughCopy("src/assets")
+  if (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL) {
+    eleventy.addGlobalData("shareImageOrigin", `https://${process.env.VERCEL_URL}`)
+  }
   // The RSS feed passes each note's permalink as the base for its links and images.
   eleventy.htmlTransformer.addUrlTransform(
     "html",

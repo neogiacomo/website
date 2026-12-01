@@ -185,6 +185,16 @@ body:has(#matrix-rain:not([hidden])) .portrait::after {
   margin-top: 1.625rem;
 }
 
+.not-found-code {
+  color: var(--muted);
+  font-size: clamp(3rem, 8vw, 4.5rem);
+  line-height: 1;
+}
+
+.not-found h1 {
+  margin-bottom: 0.625rem;
+}
+
 .entries p {
   margin-top: 0.2rem;
   color: var(--muted);

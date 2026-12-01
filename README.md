@@ -12,4 +12,6 @@ All notes appear in the notes archive (`/notes/`). The RSS feed (`/feed.xml`) in
 
 For `/notes/example/`, the Markdown URL is `/notes/example.md`. The HTML advertises it with `rel="alternate"`.
 
+The build generates link previews from `src/assets/icon.png` and the site name. Each note gets its own PNG with the title from its front matter.
+
 Code: [MIT](LICENSE). Site text: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
