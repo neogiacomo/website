@@ -1,22 +1,25 @@
 ---
 permalink: /feed.xml
 eleventyExcludeFromCollections: true
+eleventyImport:
+  collections: [notes]
 ---
 <?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>{{ site.name | escape }} · Notes</title>
     <link>{{ site.url }}/</link>
     <description>Notes by {{ site.name | escape }}.</description>
     <atom:link href="{{ site.url }}/feed.xml" rel="self" type="application/rss+xml"/>
     {% for note in collections.notes reversed %}
-      {% assign entryUrl = note.url | prepend: site.url | escape %}
+      {% assign entryUrl = note.url | prepend: site.url %}
       <item>
         <title>{{ note.data.title | escape }}</title>
-        <link>{{ entryUrl }}</link>
-        <guid>{{ entryUrl }}</guid>
+        <link>{{ entryUrl | escape }}</link>
+        <guid>{{ entryUrl | escape }}</guid>
         <pubDate>{{ note.date | date: '%a, %d %b %Y %H:%M:%S +0000' }}</pubDate>
         <description>{{ note.data.description | escape }}</description>
+        <content:encoded>{{ note.templateContent | renderTransforms: note.data.page, entryUrl | escape }}</content:encoded>
       </item>
     {% endfor %}
   </channel>

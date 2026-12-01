@@ -2,6 +2,14 @@ import markdownMath from "./lib/markdown-math.js"
 
 export default function (eleventy) {
   eleventy.addPassthroughCopy("src/assets")
+  // The RSS feed passes each note's permalink as the base for its links and images.
+  eleventy.htmlTransformer.addUrlTransform(
+    "html",
+    function (url) {
+      return new URL(url, this.baseHref).href
+    },
+    { enabled: ({ baseHref }) => Boolean(baseHref) }
+  )
   eleventy.addFilter("readingMinutes", text => {
     const words = text.match(/\S+/gu) ?? []
     return Math.max(1, Math.ceil(words.length / 200))
