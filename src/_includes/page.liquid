@@ -31,6 +31,7 @@
         {% else %}
           <nav class="links" aria-label="Contact links">
             <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+            <a href="https://mail-api.proton.me/pks/lookup?op=get&amp;search={{ site.email | url_encode }}" type="application/pgp-keys" aria-label="PGP key for encrypted email to {{ site.email | escape }}">PGP key</a>
             <span class="social-links">
               <a rel="me" href="https://x.com/{{ site.handle }}">X</a>
               <a rel="me" href="https://github.com/{{ site.handle }}">GitHub</a>
