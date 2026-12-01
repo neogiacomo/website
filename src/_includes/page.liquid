@@ -18,7 +18,17 @@
     <meta property="og:title" content="{{ pageTitle | escape }}">
     <meta property="og:description" content="{{ description | escape }}">
     <meta property="og:type" content="{% if markdownUrl %}article{% else %}website{% endif %}">
-    <meta property="og:image" content="{{ site.url }}/assets/giacomo.jpg">
+    {% assign imageOrigin = shareImageOrigin | default: site.url %}
+    {% assign imageUrl = shareImage | default: site.shareImage | prepend: imageOrigin %}
+    {% if shareImage %}{% assign imageAlt = pageTitle %}{% else %}{% assign imageAlt = site.name %}{% endif %}
+    <meta property="og:image" content="{{ imageUrl | escape }}">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ imageAlt | escape }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ imageUrl | escape }}">
+    <meta name="twitter:image:alt" content="{{ imageAlt | escape }}">
     <link rel="icon" type="image/png" href="/assets/icon.png">
     <script src="/assets/theme.js"></script>
     <link rel="stylesheet" href="/assets/site.css">
