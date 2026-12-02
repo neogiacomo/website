@@ -1,6 +1,6 @@
 ---
 layout: page.liquid
-description: Giacomo Corrias is a senior software engineer based in South Sardinia, working on collaborative confidential computation at The Interfold.
+description: Giacomo Corrias is a senior software engineer based in South Sardinia, working on applied cryptography and distributed systems at The Interfold.
 ---
 <header class="columns profile">
   <figure class="portrait">
@@ -8,9 +8,10 @@ description: Giacomo Corrias is a senior software engineer based in South Sardin
   </figure>
   <h1>{{ site.name }}</h1>
   <p class="intro">
-    I am a senior software engineer with 5+ years of experience.
-    I’m based in <a href="https://en.wikipedia.org/wiki/Province_of_South_Sardinia">South Sardinia</a> and work at <a href="https://theinterfold.com/">The Interfold</a>, where I build infrastructure for collaborative confidential computation by mixing blockchain, programmable cryptography, and economics.
-    Before that, I worked at the <a href="https://ethereum.foundation/">Ethereum Foundation</a> (<a href="https://pse.dev/">PSE Team</a>) on privacy-preserving explorations.
+    I’m a senior software engineer based in <a href="https://en.wikipedia.org/wiki/Province_of_South_Sardinia">South Sardinia</a>, with 5+ years of experience.
+    I currently work at <a href="https://theinterfold.com/">The Interfold</a> on applied cryptography and distributed systems.
+    I help build a protocol that lets people compute and verify a shared result while keeping their inputs private.
+    Before that, I built developer tools and infrastructure on the <a href="https://ethereum.foundation/">Ethereum Foundation</a>’s <a href="https://pse.dev/">PSE team</a>, mainly for protocols that combine zero-knowledge proofs with smart contracts.
   </p>
 </header>
 
@@ -18,8 +19,15 @@ description: Giacomo Corrias is a senior software engineer based in South Sardin
   <section class="columns" aria-labelledby="now">
     <h2 id="now">Now</h2>
     <ul class="now-list">
-      <li>Building <a href="https://theinterfold.com/">The Interfold</a>.</li>
-      <li>Exploring <a href="https://www.paradigm.xyz/writing/swarms">swarms of agents</a> and <a href="https://martinfowler.com/articles/deterministic-simulation-testing.html">deterministic simulation testing</a> in autonomous, AI-native software engineering.</li>
+      <li>
+        Redesigning the <a href="https://blog.theinterfold.com/ciphernodes/">ciphernode</a> for the next version of The Interfold.
+        I’m working on how the node tracks protocol state, coordinates with its peers, and handles failures.
+        That includes how we observe a running node and test its behavior across a network.
+      </li>
+      <li>
+        Experimenting with AI coding agents, individually and in <a href="https://www.paradigm.xyz/writing/swarms">swarms</a>.
+        I’m interested in how the engineer’s role changes when several agents can build in parallel: what we need to specify up front, which decisions we can delegate, and how we know the pieces work together.
+      </li>
     </ul>
   </section>
 
