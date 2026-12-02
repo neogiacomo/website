@@ -42,6 +42,8 @@ In my work, I use AI as an assistant, not a replacement for my own reasoning. I 
 
 For boring, repetitive work that follows rules rather than requiring judgment (formatting, boilerplate, quick or one-shot prototypes, summaries of notes), full autopilot is my default. These are the cases where I deliberately choose to delegate because the output artifact is the whole point, and the process is not. There is no reason to spend cognitive energy on things that give nothing back.
 
+> _Follow-up, July 2026: When I wrote this, I reviewed each coding action before it happened. In [The Architect’s Era](/notes/the-architect-era/), I explain why I changed that practice and which decisions I still want to make myself._
+
 ### Posture
 
 These days I keep coming back to the concept of mental posture and find myself applying it directly to my AI workflow. I do not like exotic configurations: no API keys managed or centralized everywhere, no agents running on my machine while I sleep, no complex MCP orchestrations. Most of the effort spent deploying and maintaining these setups is what I refer to as _displacement activity_: spending enormous time on the environment and relatively little time on the work the environment is supposed to support. When my attention gets redirected to the latest AI gadget, the question I ask myself is: _Does this reduce friction in the parts that do not require my judgment, so my judgment is available when it actually matters?_ If yes, it is worth it. If it only makes the commodity parts faster, the gain is marginal.
@@ -76,7 +78,7 @@ The fifth is **AI in education**. I have a strong intuition that the current mod
 
 ---
 
-## [Appendix] Stack
+## My stack in May 2026
 
 I do not like using closed-source models on principle, but they are currently state-of-the-art for software engineering and producing meaningful open-source code contributions is my primary work. That is a tradeoff I accept consciously. I compensate by being deliberate about what I feed them: no personal data, no sensitive documents, nothing I would not want on a third-party server.
 
