@@ -6,7 +6,10 @@ description: Giacomo Corrias is a senior software engineer based in South Sardin
   <figure class="portrait">
     <img src="/assets/giacomo.jpg" width="216" height="252" alt="Giacomo in a cap, working at his laptop">
   </figure>
-  <h1>{{ site.name }}</h1>
+  <hgroup>
+    <h1>{{ site.name | escape }}</h1>
+    <p class="profile-handle">@{{ site.handle | escape }}</p>
+  </hgroup>
   <p class="intro">
     I’m a senior software engineer based in <a href="https://en.wikipedia.org/wiki/Province_of_South_Sardinia">South Sardinia</a>, with 5+ years of experience.
     I currently work at <a href="https://theinterfold.com/">The Interfold</a> on applied cryptography and distributed systems.

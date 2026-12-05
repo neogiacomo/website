@@ -3,6 +3,7 @@
   "handle": "neogiacomo",
   "url": "https://www.giacomocorrias.com",
   "shareImage": "/assets/share.png",
-  "email": "hello@giacomocorrias.com",
+  "emailText": "hello at giacomocorrias dot com",
+  "pgpKeyUrl": "https://openpgpkey.proton.me/.well-known/openpgpkey/giacomocorrias.com/hu/im4cc8qhazwkfsi65a8us1bc5gzk1o4p?l=hello",
   "linkedinUrl": "https://www.linkedin.com/in/giacomo-corrias/"
 }

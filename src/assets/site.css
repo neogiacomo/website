@@ -1,5 +1,14 @@
+@font-face {
+  font-family: "Anonymous Pro";
+  src: url("./fonts/anonymous-pro/latin-regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light dark;
+  scroll-padding-block-start: 3.5rem;
   --paper: light-dark(#fdfdfa, #080808);
   --ink: light-dark(#20211f, #f6f6f4);
   --muted: light-dark(#555851, #c6c6c4);
@@ -25,10 +34,10 @@
 body {
   max-width: 40.4375rem;
   margin: 0 auto;
-  padding: clamp(1.5rem, 5vw, 2.625rem) clamp(1rem, 5vw, 1.5rem);
+  padding: 0.75rem clamp(1rem, 5vw, 1.5rem) clamp(1.5rem, 5vw, 2.625rem);
   color: var(--ink);
-  font-family: "Times New Roman", Times, serif;
-  font-size: 1rem;
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 0.9375rem;
   line-height: 1.618;
   overflow-wrap: break-word;
   position: relative;
@@ -44,18 +53,19 @@ ul {
 }
 
 h1 {
-  font-size: 1.625rem;
+  font-size: 1.625em;
   font-weight: 400;
   line-height: 1.236;
 }
 
 h2 {
-  font-size: 1.125rem;
+  font-size: 1.125em;
   font-weight: 600;
   line-height: 1.45;
 }
 
-a {
+a,
+.email-action {
   color: var(--link);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.16em;
@@ -65,7 +75,8 @@ a:visited {
   color: var(--visited);
 }
 
-a:hover {
+a:hover,
+.email-action:hover {
   text-decoration-thickness: 2px;
 }
 
@@ -74,9 +85,23 @@ a:hover {
   outline-offset: 3px;
 }
 
+.reader-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  background: var(--paper);
+}
+
+.reader-bar:has(nav, button:not([hidden])) {
+  margin-bottom: 0.875rem;
+}
+
 .reader-controls {
   display: flex;
   gap: 0.25rem;
+  margin-inline-start: auto;
 }
 
 .reader-controls button {
@@ -108,8 +133,8 @@ a:hover {
 
 .columns {
   display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
-  column-gap: 2rem;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  column-gap: 1.5rem;
   align-items: baseline;
 }
 
@@ -118,8 +143,19 @@ a:hover {
   row-gap: 1.125rem;
 }
 
+.profile hgroup {
+  font-family: "Anonymous Pro", monospace;
+}
+
+.profile-handle {
+  margin-top: 0.125rem;
+  color: var(--muted);
+  font-size: 0.875em;
+}
+
 .portrait {
   grid-row: span 2;
+  max-width: 7.5rem;
   position: relative;
 }
 
@@ -146,7 +182,7 @@ body:has(#matrix-rain:not([hidden])) .portrait::after {
   display: inline-block;
   margin-inline-start: 0.4rem;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.875em;
 }
 
 .index,
@@ -154,6 +190,7 @@ body:has(#matrix-rain:not([hidden])) .portrait::after {
   margin-top: 2.75rem;
 }
 
+.home-footer,
 .note-footer {
   padding-top: 1.75rem;
   border-top: 1px solid var(--line);
@@ -202,7 +239,7 @@ body:has(#matrix-rain:not([hidden])) .portrait::after {
 
 .appearances h3 {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1em;
 }
 
 .appearances details {
@@ -219,32 +256,27 @@ body:has(#matrix-rain:not([hidden])) .portrait::after {
   margin-top: 0.5rem;
 }
 
-.links,
-.social-links {
+.footer-links {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   gap: 0.4rem 1.25rem;
 }
 
-.links {
-  flex: 1 1 11rem;
-  overflow-wrap: anywhere;
+.email-action {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: start;
+  text-decoration-line: underline;
+  cursor: pointer;
 }
 
 .home-footer {
+  display: grid;
+  gap: 0.75rem;
   margin-top: 3.5rem;
-}
-
-.home-footer .footer-row {
-  grid-column: 2;
-}
-
-.footer-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1.25rem;
 }
 
 body:has(#matrix-rain:not([hidden])) #matrix-toggle {
@@ -277,7 +309,6 @@ body:has(#matrix-rain:not([hidden]))::before {
   opacity: 0.84;
 }
 
-.note-nav,
 article header {
   margin-bottom: 1.625rem;
 }
@@ -287,15 +318,21 @@ article blockquote p + p {
   margin-top: 1em;
 }
 
+article > p:not(.katex-block),
+article > :is(ul, ol, blockquote) {
+  text-align: justify;
+  hyphens: auto;
+}
+
 article h2 {
   margin-top: 2.625rem;
-  font-size: 1rem;
+  font-size: 1em;
   font-weight: 700;
 }
 
 article h3 {
   margin-bottom: 0;
-  font-size: 1rem;
+  font-size: 1em;
   font-style: italic;
 }
 
@@ -396,7 +433,8 @@ article pre {
   }
 
   .note-nav a,
-  footer nav a {
+  footer a,
+  .email-action {
     display: inline-flex;
     align-items: center;
     min-width: 1.5rem;
@@ -418,6 +456,10 @@ article pre {
     gap: 1rem;
   }
 
+  .profile hgroup {
+    flex: 1;
+  }
+
   .portrait {
     width: clamp(5.25rem, 22vw, 6rem);
   }
@@ -437,7 +479,6 @@ article pre {
     margin-top: 1.5rem;
   }
 
-  .note-nav,
   article header {
     margin-bottom: 1.25rem;
   }
@@ -446,17 +487,15 @@ article pre {
     margin-top: 0.5rem;
   }
 
-  .home-footer .footer-row {
-    grid-column: 1;
-    align-items: flex-end;
-    column-gap: 0.75rem;
+  .home-footer .columns {
+    row-gap: 0;
   }
 
-  .links,
-  .social-links {
+  .footer-links {
     gap: 0 1rem;
   }
 
+  .home-footer,
   .note-footer {
     padding-top: 0.75rem;
   }

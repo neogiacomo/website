@@ -35,36 +35,47 @@
     <script type="module" src="/assets/reader.js"></script>
   </head>
   <body>
-    {{ content }}
-    <footer class="{% if page.url == '/' %}columns home-footer{% else %}note-footer{% endif %}">
-      <div class="footer-row">
-        {% if page.url != '/' %}
-          <nav aria-label="Site links">
-            <a href="/" rel="author">{{ site.name }}</a> · <a href="/feed.xml" type="application/rss+xml">RSS</a>
-          </nav>
-        {% else %}
-          <nav class="links" aria-label="Contact links">
-            <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-            <a href="https://mail-api.proton.me/pks/lookup?op=get&amp;search={{ site.email | url_encode }}" type="application/pgp-keys" aria-label="PGP key for encrypted email to {{ site.email | escape }}">PGP key</a>
-            <span class="social-links">
-              <a rel="me" href="https://x.com/{{ site.handle }}">X</a>
-              <a rel="me" href="https://github.com/{{ site.handle }}">GitHub</a>
-              <a rel="me" href="{{ site.linkedinUrl }}">LinkedIn</a>
-            </span>
-          </nav>
-        {% endif %}
-        <div class="reader-controls" role="group" aria-label="Reader controls">
-          <button type="button" id="theme-toggle" aria-label="Dark theme" hidden>
-            <span class="swatch" aria-hidden="true"></span>
-          </button>
-          <button type="button" id="matrix-toggle" aria-label="enter the matrix" aria-controls="matrix-rain" title="enter the matrix" hidden>
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-              <path d="M4 2v3m0 2v3m6-5v4m0 2v3m6-13v3m0 2v3"/>
-              <path d="M4 12v2m6 2v2m6-7v2" stroke-width="2.8"/>
-            </svg>
-          </button>
-        </div>
+    <div class="reader-bar">
+      {% if markdownUrl %}
+        <nav class="note-nav" aria-label="Note links">
+          <a href="/" rel="author">Home</a> · <a href="/notes/">Notes</a>
+        </nav>
+      {% endif %}
+      <div class="reader-controls" role="group" aria-label="Reader controls">
+        <button type="button" id="theme-toggle" aria-label="Dark theme" hidden>
+          <span class="swatch" aria-hidden="true"></span>
+        </button>
+        <button type="button" id="matrix-toggle" aria-label="enter the matrix" aria-controls="matrix-rain" title="enter the matrix" hidden>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M4 2v3m0 2v3m6-5v4m0 2v3m6-13v3m0 2v3"/>
+            <path d="M4 12v2m6 2v2m6-7v2" stroke-width="2.8"/>
+          </svg>
+        </button>
       </div>
+    </div>
+    {{ content }}
+    <footer class="{% if page.url == '/' %}home-footer{% else %}note-footer{% endif %}">
+      {% if page.url == '/' %}
+        <div class="columns">
+          <h2 id="contact">Contact me</h2>
+          <p class="footer-links">
+            <span id="contact-email">{{ site.emailText | escape }}</span>
+            <a href="{{ site.pgpKeyUrl | escape }}" aria-label="Public PGP key for encrypted email">PGP key</a>
+          </p>
+        </div>
+        <div class="columns">
+          <h2 id="social-heading">Find me on</h2>
+          <nav class="footer-links" aria-labelledby="social-heading">
+            <a rel="me" href="https://x.com/{{ site.handle }}">X</a>
+            <a rel="me" href="https://github.com/{{ site.handle }}">GitHub</a>
+            <a rel="me" href="{{ site.linkedinUrl | escape }}">LinkedIn</a>
+          </nav>
+        </div>
+      {% else %}
+        <nav aria-label="Site links">
+          <a href="/" rel="author">{{ site.name }}</a> · <a href="/feed.xml" type="application/rss+xml">RSS</a>
+        </nav>
+      {% endif %}
     </footer>
     <canvas id="matrix-rain" width="0" height="0" aria-hidden="true" hidden></canvas>
   </body>

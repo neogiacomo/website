@@ -57,6 +57,20 @@ document.addEventListener("keydown", event => {
 })
 matrixButton.hidden = !context
 
+const emailText = document.getElementById("contact-email")
+if (emailText) {
+  const compose = document.createElement("button")
+  compose.type = "button"
+  compose.className = "email-action"
+  compose.textContent = emailText.textContent
+  compose.title = "Compose an email"
+  compose.addEventListener("click", () => {
+    const address = compose.textContent.trim().replace(" at ", "@").replaceAll(" dot ", ".")
+    window.location.href = `mailto:${address}`
+  })
+  emailText.replaceWith(compose)
+}
+
 const equations = document.querySelectorAll(".katex")
 if (equations.length && typeof ResizeObserver !== "undefined") {
   const observer = new ResizeObserver(entries => {
